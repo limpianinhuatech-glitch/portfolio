@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="双脑协调训练机的两款网页游戏原型与手持设备外观设计。">
+  <title>双脑协调训练机 · 作品集</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202728;
+      --muted: #555e60;
+      --line: #d9dedc;
+      --accent: #16495c;
+      font: 16px/1.75 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #fafaf8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(90%, 1080px); margin: auto; padding: 36px 0 72px; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 500; line-height: 1.18; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 500; }
+    h3 { font-size: 1.2rem; }
+    p { color: var(--muted); }
+    header {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+      gap: clamp(24px, 6vw, 64px); align-items: center;
+      margin: 36px 0 52px;
+    }
+    header p { margin-top: 16px; }
+    .hero img { display: block; width: 100%; height: auto; }
+    .hero figcaption { margin-top: 6px; text-align: right; }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; }
+    section { padding-top: 24px; margin-top: 36px; border-top: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .game, .drawing { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+    .game { display: flex; flex-direction: column; align-items: flex-start; padding: 22px; gap: 10px; }
+    .game .control, figcaption { font-size: .875rem; color: var(--muted); }
+    .game .play { display: inline-block; padding: 8px 15px; margin-top: auto; border-radius: 5px; background: var(--accent); color: #fff; text-decoration: none; }
+    .game .play:hover { background: #103948; }
+    .drawing a { display: block; }
+    .drawing a:focus-visible, .hero a:focus-visible { outline-offset: -4px; }
+    #design .grid { align-items: start; }
+    .drawing img { display: block; width: 100%; height: auto; }
+    .drawing figcaption { padding: 12px 16px; border-top: 1px solid var(--line); }
+    .drawing strong { color: var(--ink); }
+    @media (max-width: 700px) {
+      header, .grid { grid-template-columns: 1fr; }
+      header { margin: 28px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../index.html#projects">← 返回作品集</a>
+    <header>
+      <div>
+        <h1>双脑协调训练机</h1>
+        <p>文具工作坊的手持设备与游戏原型。设备以中央屏幕和两侧摇杆为核心，两款小游戏把不同任务分配给左右手，从航行与扫描到配对与送货，探索双手同时操作时的配合方式。</p>
+        <nav class="jump" aria-label="项目内容">
+          <a href="#games">试玩两款游戏</a>
+          <a href="#design">查看外观与结构</a>
+        </nav>
+      </div>
+      <figure class="hero">
+        <a href="design/concept.jpg" target="_blank" rel="noopener"><img src="design/concept.jpg" width="1610" height="1280" alt="手持训练机外观草图，中央为屏幕，两侧有蓝色和橙色的操作件"></a>
+        <figcaption>外观草图</figcaption>
+      </figure>
+    </header>
+
+    <section id="games" aria-labelledby="games-title">
+      <h2 id="games-title">游戏试玩</h2>
+      <div class="grid">
+        <article class="game">
+          <h3>深海寻宝</h3>
+          <p>一边驾驶潜航器避开礁石，一边用探照灯扫描目标，按规则处理障碍并开启宝箱。</p>
+          <p class="control">支持双摇杆手柄或键盘。方向键航行，WASD 扫描，Q 和 / 对应 LA 和 RB，Esc 暂停。</p>
+          <a class="play" href="deep-sea.html" target="_blank" rel="noopener">试玩《深海寻宝》</a>
+        </article>
+        <article class="game">
+          <h3>双线制造局</h3>
+          <p>从按轮廓配对、推理缺失图案，进阶到左右手接力送货。在双手送货模式中，左手放对后，右手需要在 5 秒内完成下一次投放。</p>
+          <p class="control">关卡使用双摇杆手柄。连接后可在游戏里进行按键配对。</p>
+          <a class="play" href="dual-line.html" target="_blank" rel="noopener">试玩《双线制造局》</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="design" aria-labelledby="design-title">
+      <h2 id="design-title">外观与结构设计</h2>
+      <div class="grid">
+        <figure class="drawing">
+          <a href="design/grip.png" target="_blank" rel="noopener"><img src="design/grip.png" width="4027" height="2481" loading="lazy" alt="左右手握持训练机及手指操作位置示意"></a>
+          <figcaption><strong>握持与操作。</strong> 双手握持两端，手指分别操作两侧摇杆和按键。</figcaption>
+        </figure>
+        <figure class="drawing">
+          <a href="design/dimensions.jpg" target="_blank" rel="noopener"><img src="design/dimensions-preview.webp" width="1440" height="920" loading="lazy" alt="训练机多视图与尺寸标注"></a>
+          <figcaption><strong>尺寸图。</strong> 通过多视图记录外壳、中央屏幕和两侧握持区的比例。</figcaption>
+        </figure>
+        <figure class="drawing">
+          <a href="design/exploded.png" target="_blank" rel="noopener"><img src="design/exploded.png" width="3508" height="2481" loading="lazy" alt="标注屏幕、前后壳、电池、摇杆、按键和电路板的爆炸图"></a>
+          <figcaption><strong>结构爆炸图。</strong> 展示前后壳、屏幕、摇杆、按键、电池和电路板的装配关系。</figcaption>
+        </figure>
+        <figure class="drawing">
+          <a href="design/components.png" target="_blank" rel="noopener"><img src="design/components.png" width="4450" height="2481" loading="lazy" alt="训练机内部摇杆传感器、主控板、电池与扬声器布局"></a>
+          <figcaption><strong>元器件布局。</strong> 标出传感器、主控板、电池与扬声器在外壳中的位置。</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

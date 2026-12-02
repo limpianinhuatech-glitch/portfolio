@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="上岛计划记录温州鹿西岛暑期社会实践，展示刘逸欣的鹿西文旅手册与四级导视系统设计。">
+  <title>上岛计划 · 鹿西岛文旅导视设计</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #f5f9fa;
+      color: #19323b;
+      font: 16px/1.75 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --muted: #48616a;
+      --accent: #125a74;
+      --line: #cfdfe4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(92%, 1080px); margin: auto; padding: 28px 0 64px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-weight: 500; }
+    h1 { font-size: clamp(2.7rem, 8vw, 4.5rem); line-height: 1.15; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 12px; }
+    h3 { font-size: 1rem; }
+    p, figcaption { color: var(--muted); }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    header { margin: clamp(28px, 5vw, 50px) 0 28px; }
+    .date { margin-bottom: 8px; color: var(--accent); font-size: .925rem; }
+    .subtitle { font-size: clamp(1.15rem, 3vw, 1.5rem); margin: 8px 0; color: inherit; }
+    nav, .links { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 12px; }
+    section { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; }
+    section p { max-width: 54em; }
+    section p + p { margin-top: 8px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
+    .gallery figure { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .gallery figcaption { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    h3 { color: #19323b; }
+    figure a { display: block; }
+    figure a:focus-visible { outline-offset: -3px; }
+    figure img { display: block; width: 100%; height: auto; }
+    .evidence { margin-top: 14px; }
+    .evidence img { border: 1px solid var(--line); border-radius: 6px; }
+    .evidence figcaption { margin-top: 7px; font-size: .9rem; }
+    .article { max-width: 390px; }
+    @media (max-width: 680px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../index.html#awards">← 返回作品集</a>
+    <header>
+      <p class="date"><time datetime="2026-07-27">2026 年 7 月 27 日</time>至<time datetime="2026-08-02">8 月 2 日</time> · 暑期社会实践</p>
+      <h1>上岛计划</h1>
+      <p class="subtitle">鹿西岛文旅导视设计</p>
+      <p>校级二等奖 · 十佳团队</p>
+      <nav aria-label="项目内容">
+        <a href="#overview">项目简介</a>
+        <a href="#work">设计作品</a>
+        <a href="#award">校级荣誉</a>
+        <a href="#coverage">实践报道</a>
+      </nav>
+    </header>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">项目简介</h2>
+      <p>浙大宁波理工学院设计学院青年山海团赴温州市洞头区鹿西岛开展一周的暑期社会实践。团队走访码头、养殖基地、民宿和村巷，了解当地渔业、旅游经营与居民生活，并根据调研提出海岛文旅设计方案。</p>
+      <p>我的作品聚焦游客登岛后的识路与游览体验。针对岔路指引不足、路牌缺少步行距离等问题，我设计了从码头总览、路口指路到景点解说和便民提示的四级导视，从灯塔、海浪和渔业提取标识元素，并将景点、路线与大黄鱼饮食文化整理进一份文旅手册。</p>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">设计作品</h2>
+      <p>点击图面可打开原图，查看地图、尺寸与标识细节。</p>
+      <div class="gallery">
+        <figure>
+          <figcaption><h3>鹿西文旅宣传手册</h3>鹿西岛景点地图、大黄鱼美食和渔业知识。</figcaption>
+          <a href="luxi-travel-guide.jpg" target="_blank" rel="noopener">
+            <img src="luxi-travel-guide.jpg" width="1118" height="1293" loading="lazy" alt="鹿西文旅折页手册的正反面，包含海岛地图和大黄鱼主题内容">
+          </a>
+        </figure>
+        <figure>
+          <figcaption><h3>导视设计调研与视觉元素</h3>现有标识问题、图标、色彩与海岛元素提取。</figcaption>
+          <a href="wayfinding-research.jpg" target="_blank" rel="noopener">
+            <img src="wayfinding-research-preview.webp" width="1200" height="1697" loading="lazy" alt="鹿西岛导视系统展板，展示设计调研、海岛元素和配色">
+          </a>
+        </figure>
+        <figure>
+          <figcaption><h3>导视点位与一级、二级标识</h3>全岛点位图、码头总览牌和路口方向指示牌。</figcaption>
+          <a href="wayfinding-layout.jpg" target="_blank" rel="noopener">
+            <img src="wayfinding-layout-preview.webp" width="1200" height="1697" loading="lazy" alt="鹿西岛导视系统展板，展示点位图、材质和两级导视牌">
+          </a>
+        </figure>
+        <figure>
+          <figcaption><h3>三级、四级标识与场景应用</h3>景点解说、便民提示和地面引导的应用效果图。</figcaption>
+          <a href="wayfinding-applications.jpg" target="_blank" rel="noopener">
+            <img src="wayfinding-applications-preview.webp" width="1200" height="1697" loading="lazy" alt="鹿西岛导视系统展板，展示解说标识、公共设施标识和地面引导">
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="award" aria-labelledby="award-title">
+      <h2 id="award-title">校级荣誉</h2>
+      <figure class="evidence">
+        <a href="school-award.jpg" target="_blank" rel="noopener">
+          <img src="school-award.jpg" width="1284" height="180" loading="lazy" alt="校级评定结果中，上岛计划获二等奖并入选十佳团队">
+        </a>
+        <figcaption>实践团队「上岛计划」获校级二等奖，入选「十佳团队」。</figcaption>
+      </figure>
+    </section>
+
+    <section id="coverage" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">实践报道</h2>
+      <div class="links">
+        <a href="https://mp.weixin.qq.com/s/dOxDQW6tgnmCqMa51notKA" target="_blank" rel="noopener">阅读「鹿栖知乡」公众号推文</a>
+        <a href="https://www.dddxs.com/mobile/shsj/show-11799.html" target="_blank" rel="noopener">阅读鹿西岛实践纪实</a>
+      </div>
+      <figure class="evidence article">
+        <a href="wechat-article.jpg" target="_blank" rel="noopener">
+          <img src="wechat-article-preview.webp" width="905" height="1430" loading="lazy" alt="鹿栖知乡公众号推文《鹿西岛主计划⑥｜上岛青年把青春写在山海之间》截图">
+        </a>
+        <figcaption>点击查看完整推文截图。</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

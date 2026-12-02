@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刘逸欣 · 作品集</title>
+<meta name="description" content="刘逸欣的个人作品集，聚焦智能交互设计、AIGC 辅助开发与可视化产品体验。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafafa;--ink:#1a1a1a;--mute:#767676;--line:#dcdcdc;--hero:#000;
+--serif:"Noto Serif SC","Songti SC","SimSun",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--sans)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;padding:22px 5vw;color:#fff;mix-blend-mode:difference;font-size:14px}
+nav div{display:flex;gap:28px}
+nav a:hover{opacity:.6}
+#hero{position:relative;height:100svh;min-height:520px;background:var(--hero);color:#fff;overflow:hidden}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-text{position:absolute;left:5vw;bottom:12vh;pointer-events:none}
+.hero-text h1{font:300 clamp(48px,9vw,120px)/1.05 var(--serif);letter-spacing:.08em}
+.hero-text p{margin-top:18px;font-size:clamp(14px,1.6vw,18px);color:#bbb;letter-spacing:.12em}
+.hint{position:absolute;right:5vw;bottom:12vh;font-size:13px;color:#888}
+section{padding:120px 5vw;max-width:1200px;margin:0 auto}
+h2{font:300 clamp(30px,4vw,44px)/1.3 var(--serif);margin-bottom:56px}
+.row{display:grid;grid-template-columns:120px 1fr auto;gap:12px 32px;padding:32px 0;border-top:1px solid var(--line);transition:padding .3s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{padding-left:12px}
+.row time{color:var(--mute);font-size:14px;padding-top:6px}
+.row h3{font:500 22px/1.5 var(--serif)}
+.row p{color:#444;margin-top:8px;max-width:62ch}
+.tags{margin-top:12px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.links{display:flex;flex-direction:column;gap:6px;font-size:14px;text-align:right;padding-top:6px}
+.links a{border-bottom:1px solid var(--ink);align-self:flex-end}
+.links a:hover{opacity:.55}
+.links span{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.two h3{font:500 18px var(--serif);margin-bottom:14px}
+.two li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.two li small{display:block;color:var(--mute);font-size:13px;line-height:1.6}
+.btn{display:inline-block;margin-top:32px;padding:12px 28px;border:1px solid var(--ink);transition:.25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+footer{background:var(--hero);color:#fff;text-align:center;padding:100px 5vw 60px}
+footer h2{margin-bottom:24px}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px}
+footer a{border-bottom:1px solid #fff;font-size:20px}
+footer small{display:block;margin-top:80px;color:#777}
+@media(max-width:760px){
+.row{grid-template-columns:1fr}.links{text-align:left;flex-direction:row;gap:20px}.links a{align-self:auto}
+.two{grid-template-columns:1fr;gap:48px}nav div{gap:16px}.hint{display:none}section{padding:80px 5vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="主导航">
+  <a href="#hero">刘逸欣</a>
+  <div><a href="#projects">项目</a><a href="#awards">荣誉</a><a href="#about">简历</a><a href="#contact">联系</a></div>
+</nav>
+
+<header id="hero">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1>刘逸欣</h1>
+    <p>智能交互设计 · AIGC 辅助开发 · UI 设计</p>
+  </div>
+  <div class="hint">移动鼠标，让粒子聚拢</div>
+</header>
+
+<main>
+<section id="projects">
+  <h2>项目</h2>
+  <div id="project-list"></div>
+</section>
+
+<section id="awards">
+  <h2>荣誉与作品</h2>
+  <div id="award-list"></div>
+</section>
+
+<section id="about">
+  <h2>关于与简历</h2>
+  <div class="two">
+    <div>
+      <p>浙大宁波理工学院智能交互设计专业本科在读，专业 GPA 4.21/5，位列专业前 5%。我把 AIGC 当作开发搭档，从界面和交互出发，把想法做成能跑通、能体验的作品。</p>
+      <a class="btn" href="resume/resume.pdf" target="_blank" rel="noopener">查看 PDF 简历</a>
+    </div>
+    <div>
+      <h3>教育</h3>
+      <ul>
+        <li>浙大宁波理工学院 · 智能交互设计（本科）<small>2025.09 至今｜Python、C 语言、编程与创意、数据分析、人机工程学、人本研究学</small></li>
+      </ul>
+      <h3 style="margin-top:32px">经历与能力</h3>
+      <ul>
+        <li>设计学院科创部部长<small>组织校内科创活动</small></li>
+        <li>希革马人工智能有限公司<small>校企合作学习，持续进行中</small></li>
+        <li>技能<small>AIGC 辅助开发、UI 设计、交互设计、团队协调</small></li>
+        <li>证书<small>大学英语四级、全国计算机二级</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>联系我</h2>
+  <div class="contact-links">
+    <a href="mailto:3012857086@qq.com">3012857086@qq.com</a>
+    <a href="tel:+8615958880982">15958880982</a>
+  </div>
+  <small>© 2026 刘逸欣</small>
+</footer>
+
+<script>
+/* ========== 内容数据：只需修改这里 ==========
+   links 里的 href 换成你自己的文件或网址；没有的链接直接删掉该项 */
+const projects = [
+  {date:"2026.11", title:"《皇帝快跑》 · 古画沉浸式 VR 游戏", desc:"从《雪江归棹图》和《千里江山图》取材，把宋代山水长卷变成可以走入的三幕场景。玩家在 PICO 头显中跟随灵鸟穿行，利用有限空间折返前进，收集碎片并拼合山河玉玺。",
+   tags:["VR","Unity","PICO","空间交互"],
+   links:[{t:"观看实机演示",href:"projects/emperor-run/index.html"},{t:"查看项目说明书",href:"assets/emperor-run/emperor-run-project-brief.pdf"}]},
+  {date:"2026.11", title:"生产变更协同系统 · 甬联电子", desc:"Hello Hackathon 第八期，与队友为甬联电子设计并实现生产变更协同工作台，把纸质流转的工程变更整理为可追踪的跨部门流程。项目覆盖申请、评估、上层决策、文件版本、执行反馈与品质验证；公开版使用脱敏合成数据，保留前端流程与只读交互，完整后端另行部署。",
+   tags:["黑客松","Agent","流程可视化","AIGC 协作开发"],
+   links:[{t:"在线演示",href:"https://limpianinhuatech-glitch.github.io/yonglian-ecn-public/"},{t:"GitHub 仓库",href:"https://github.com/limpianinhuatech-glitch/yonglian-ecn-public"}]},
+  {date:"2026.11", title:"双脑协调训练机 · 交互游戏与外观设计", desc:"为「天文」文具工作坊设计的双摇杆训练机。用《深海寻宝》的航行与扫描、《双线制造局》的图形配对与双手送货，探索让左右手分别完成不同操作的玩法。设备设计从外观草图推进到握持、按键布局与内部元器件排布。",
+   tags:["交互游戏","双摇杆","外观设计"],
+   links:[{t:"试玩与设计展示",href:"projects/dual-brain/index.html"}]},
+  {date:"2026.10", title:"SHENGHU SmartPlan · 智能排产驾驶舱", desc:"面向钢丝绳多工序制造的智能排产系统。以 CP-SAT 优化求解订单、工序与设备约束，用甘特图和车间数字孪生呈现排产结果，并通过异常推演与可解释分析辅助动态决策。项目从交互设计延伸到前后端实现，已配置 GitHub Actions 自动构建并发布为可访问的 GitHub Pages 演示。",
+   tags:["智能排产","CP-SAT","可视化","AIGC 协作开发"],
+   links:[{t:"在线演示",href:"https://limpianinhuatech-glitch.github.io/junwei-tools/"},{t:"GitHub 仓库",href:"https://github.com/limpianinhuatech-glitch/junwei-tools"}]},
+  {date:"2026.10", title:"AI 外贸客户开发助手", desc:"面向车库门（Garage Doors）行业的外贸客户开发工具，按地区查找供应商与经销商，整理官网公开的业务信息和联系入口，对重复线索去重，再根据每家公司的产品与服务撰写英文开发邮件。",
+   tags:["外贸客户开发","线索去重","AI 邮件起草"],
+   links:[{t:"查看脱敏演示",href:"projects/ai-sales-assistant/index.html"}]},
+  {date:"2026.04", title:"《早八逃亡大作战》 · AI 辅助的校园闯关游戏", desc:"在黑客松中借助 AI 把赶早八做成六关横版游戏。玩家得在签到倒计时结束前穿过校园，靠咖啡和早餐补充清醒值，在加速冲刺和保留清醒值之间做选择。游戏有关卡挑战、装备和本地存档，支持键盘和触屏操作。",
+   tags:["AIGC","游戏机制","横版闯关","黑客松"],
+   links:[{t:"打开游戏试玩",href:"projects/early-class-rush/index.html"}]}
+];
+const awards = [
+  {date:"2026", title:"触见科学 · 2026 DDM 设计马拉松银奖", desc:"为社区架空层和邻里中心设计的移动科普展台。两组可折叠的展柜以「昆虫超能力」为主题，让孩子亲手翻开甲虫鞘翅、比较拉力、用手温观察变色，并模拟蟋蟀振鸣，把昆虫结构、力学和发声原理变成可操作的体验。", tags:["社区科普","多感官交互","展陈设计"], links:[{t:"查看作品演示",href:"projects/touch-science/index.html#presentation"},{t:"查看银奖证书",href:"projects/touch-science/index.html#certificate"}]},
+  {date:"2026.06", title:"《匠之心》 · 传统木构动画短片", desc:"少年跟随「营造灵」从地基走到屋檐。短片用水墨风格和构件特写，讲述木桩、柱础与斗拱如何撑起一座传统木构建筑。获 2026 年中国大学生计算机设计大赛浙江省级赛三等奖。", tags:["动画短片","传统建筑","浙江省级赛三等奖"], links:[{t:"观看作品短片",href:"projects/craftsmans-heart/index.html#film"},{t:"查看获奖证书",href:"projects/craftsmans-heart/index.html#certificate"}]},
+  {date:"2026.11.11", title:"护源小队 · 钱江源专属 IP 形象设计", desc:"担任队长，带领团队把钱江源的山林、溪水、开化龙顶茶和黑麂设计成四位生态守护者，并将角色延展到茶叶包装、潮玩文创和自然研学方案。作品获浙江省第十六届会展策划创意大赛本科生组三等奖。", tags:["团队负责人","IP 形象设计","生态文创"], links:[{t:"观看作品演示",href:"projects/qianjiangyuan-guardians/index.html#demo"},{t:"查看评定结果",href:"projects/qianjiangyuan-guardians/index.html#award-result"}]},
+  {date:"2026.07–08", title:"上岛计划 · 鹿西岛文旅导视设计", desc:"随浙大宁波理工学院设计学院青年山海团赴温州鹿西岛开展暑期社会实践。围绕登岛后的识路需求，我完成了文旅手册与四级导视设计，让游客从码头总览一路找到景点、步道和公共设施。团队获校级二等奖，入选「十佳团队」。", tags:["暑期社会实践","导视系统","文旅手册"], links:[{t:"查看项目与作品",href:"projects/luxi-island/index.html"},{t:"查看校级荣誉",href:"projects/luxi-island/index.html#award"}]}
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const render = (list, id) => document.getElementById(id).innerHTML = list.map(p => `
+  <article class="row">
+    <time>${esc(p.date)}</time>
+    <div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+    ${p.tags ? `<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>
+    <div class="links">${(p.links||[]).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>
+  </article>`).join("");
+render(projects, "project-list");
+render(awards, "award-list");
+
+/* ========== 粒子：静止时是流动的沙浪，鼠标靠近时汇聚到光标 ========== */
+(() => {
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, dpr, P = [], mx = -9999, my = -9999, t = 0;
+  const R = 220;                                   // 鼠标影响半径
+
+  function wave(x){ return H*0.72 - (x/W)*H*0.18 + Math.sin(x*0.006)*H*0.05; }
+
+  function init(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.min(W < 700 ? 1800 : 4200, Math.floor(W*H/260));
+    P = Array.from({length:n}, (_, i) => {
+      const x = Math.random()*W;
+      const rain = i % 3 === 0;                    // 1/3 是垂直的“雨丝”，其余堆成沙浪
+      const y = rain ? Math.random()*H*0.75 : wave(x) + (Math.random()-.5)*Math.random()*H*0.35;
+      return {x, y, hx:x, hy:y, vx:0, vy:0, s:Math.random()<.08?2:1, a:.35+Math.random()*.65, ph:Math.random()*6.28};
+    });
+  }
+
+  function frame(){
+    t += 0.012;
+    ctx.fillStyle = "#000"; ctx.fillRect(0,0,W,H);
+    for (const p of P){
+      let tx = p.hx + Math.sin(t + p.ph)*6, ty = p.hy + Math.cos(t*.8 + p.ph)*6;
+      const dx = mx - p.hx, dy = my - p.hy, d = Math.hypot(dx, dy);
+      if (d < R){                                  // 越近，被吸得越紧
+        const k = 1 - d/R, pull = k*k*(3 - 2*k)*.92;
+        tx += dx*pull + Math.sin(p.ph*7 + t*3)*10*k;
+        ty += dy*pull + Math.cos(p.ph*5 + t*3)*10*k;
+      }
+      p.vx = (p.vx + (tx-p.x)*.035)*.86;
+      p.vy = (p.vy + (ty-p.y)*.035)*.86;
+      p.x += p.vx; p.y += p.vy;
+      ctx.globalAlpha = p.a;
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(p.x, p.y, p.s, p.s);
+    }
+    ctx.globalAlpha = 1;
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  const hero = document.getElementById("hero");
+  const move = e => { const r = cv.getBoundingClientRect(), q = e.touches ? e.touches[0] : e; mx = q.clientX - r.left; my = q.clientY - r.top; };
+  hero.addEventListener("pointermove", move);
+  hero.addEventListener("touchmove", move, {passive:true});
+  hero.addEventListener("pointerleave", () => { mx = my = -9999; });
+  addEventListener("resize", init);
+  init(); frame();
+})();
+</script>
+</body>
+</html>

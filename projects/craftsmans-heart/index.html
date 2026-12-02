@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《匠之心》是一部关于中国传统木构营造的动画短片，获 2026 年中国大学生计算机设计大赛浙江省级赛三等奖。">
+  <title>《匠之心》 · 传统木构动画短片</title>
+  <style>
+    :root {
+      color-scheme: light;
+      background: #fcfaf5;
+      color: #302820;
+      font: 16px/1.75 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --muted: #635749;
+      --line: #e0d5c5;
+      --accent: #805122;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(92%, 1000px); margin: auto; padding: 28px 0 64px; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    header { margin: clamp(24px, 5vw, 48px) 0 28px; }
+    h1, h2, p, figure { margin: 0; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-weight: 500; }
+    h1 { font-size: clamp(2.6rem, 8vw, 4.5rem); line-height: 1.18; }
+    h2 { font-size: clamp(1.4rem, 4vw, 1.85rem); }
+    .award { color: var(--accent); margin: 10px 0 12px; font-weight: 600; }
+    .intro { max-width: 48em; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
+    section { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 16px; }
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 4px 14px; margin-bottom: 12px;
+    }
+    video, .certificate img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    video { aspect-ratio: 960 / 544; background: #201a16; }
+    .certificate { max-width: 780px; }
+    .certificate a { display: block; }
+    .certificate img { border: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../index.html#awards">← 返回作品集</a>
+    <header>
+      <h1>匠之心</h1>
+      <p class="award"><time datetime="2026-06">2026 年 6 月</time> · 中国大学生计算机设计大赛浙江省级赛三等奖</p>
+      <p class="intro">一位少年遇见「营造灵」，跟着它从打入地底的木桩一路看到屋檐。短片用水墨画面描绘木桩地基、柱础和斗拱，再用构件特写展示木结构在风中如何受力。故事从少年对一座建筑的好奇出发，讲述他如何读懂古代匠人的营造智慧。</p>
+      <nav aria-label="项目内容">
+        <a href="#film">观看短片</a>
+        <a href="#certificate">查看获奖证书</a>
+      </nav>
+    </header>
+
+    <section id="film" aria-labelledby="film-title">
+      <div class="section-head">
+        <h2 id="film-title">作品短片</h2>
+        <a href="film.mp4" target="_blank" rel="noopener">直接打开视频（MP4）</a>
+      </div>
+      <video controls playsinline preload="none" width="960" height="544" poster="cover.webp" aria-labelledby="film-title">
+        <source src="film.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <section id="certificate" aria-labelledby="certificate-title">
+      <div class="section-head">
+        <h2 id="certificate-title">获奖证书</h2>
+        <a href="award-certificate.jpg" target="_blank" rel="noopener">查看证书原图</a>
+      </div>
+      <figure class="certificate">
+        <a href="award-certificate.jpg" target="_blank" rel="noopener">
+          <img src="award-certificate.jpg" width="1284" height="805" loading="lazy"
+               alt="《匠之心》获 2026 年中国大学生计算机设计大赛浙江省级赛三等奖的证书">
+        </a>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

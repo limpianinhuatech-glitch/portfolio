@@ -1,0 +1,1753 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深海寻宝 · 双摇杆训练</title>
+<style>
+
+:root{color-scheme:dark;--bg:#051018;--panel:#0c2233;--line:#275568;--text:#e7f6fa;--dim:#a7c8d5;--teal:#2bd9c5;--gold:#ffd45b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);line-height:1.5;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:radial-gradient(ellipse at 18% 0%,#10394e 0,transparent 52%),radial-gradient(ellipse at 85% 95%,#0b2a3e 0,transparent 47%),var(--bg)}
+button{font:inherit;font-weight:750;cursor:pointer;color:var(--text);border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 13px}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:enabled:hover{border-color:var(--teal)}
+.wrap{max-width:1420px;margin:auto;padding:12px 22px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h1{font-size:clamp(25px,4.8vw,39px);line-height:1.12;letter-spacing:.06em;margin:0;white-space:nowrap}
+h1 span{color:var(--teal)}
+.dtools{display:flex;gap:7px}
+.stage{margin:0 auto;display:flex;flex-direction:column;gap:9px}
+.bbar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.ph{font-size:13px;color:var(--dim);font-weight:700}
+.lname{font-size:22px;font-weight:800}
+.hud{display:flex;gap:18px}
+.hud s{display:block;color:var(--dim);font-size:11px;text-decoration:none}
+.hud b{font-size:18px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#safety{color:var(--gold)}
+.viewport{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#071b28;box-shadow:0 14px 40px #0006}
+#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:5/3}
+.observe-strip{position:relative;background:#0a2637;border:1px solid #4e8b94;border-radius:11px;padding:5px 12px 8px;overflow:hidden}
+.obinfo{display:flex;align-items:center;gap:12px}
+.observe-strip strong{color:var(--gold);min-width:7em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.observe-strip p{margin:0;font-size:14px;color:var(--dim)}
+.observe-progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}
+#toast{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);width:max-content;max-width:90%;padding:7px 11px;border:1px solid #538593;border-radius:10px;background:#092534ee;text-align:center;color:var(--text);font-weight:700;pointer-events:none}
+.tstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 10px;font-size:15px;min-height:24px;color:var(--dim)}
+.tstrip b{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 7px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--dim);font-size:13px}
+.chip b{color:var(--teal);white-space:nowrap}
+.chip .goldb{color:var(--gold)}
+.padpanel{position:fixed;right:16px;top:65px;z-index:20;width:min(515px,75vw);display:grid;gap:7px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#092433;font-size:14px;box-shadow:0 12px 36px #0009}
+.padpanel b{overflow-wrap:anywhere;color:var(--gold)}
+.padpanel button{justify-self:start}
+.modal-shell{position:fixed;inset:62px 0 0;z-index:10;display:grid;place-items:center;padding:12px 16px;overflow:auto;background:#02101ac2;backdrop-filter:blur(6px)}
+.modal{width:min(100%,625px);padding:23px 24px;border-radius:20px;border:1px solid #42788a;background:linear-gradient(145deg,#143a4e,#0a2639);box-shadow:0 22px 64px #0008;text-align:center}
+.modal h2{margin:0 0 14px;font-size:clamp(23px,4vw,32px)}
+.modal p{margin:11px 0;color:var(--dim)}
+.metrics{display:flex;gap:7px}
+.metric{flex:1;padding:8px 4px;background:#061e2f;border:1px solid var(--line);border-radius:9px}
+.metric strong,.metric span{display:block}
+.metric strong{font-size:23px}
+.metric span{font-size:13px;color:var(--dim)}
+.actions{display:flex;justify-content:center;gap:8px;margin-top:13px}
+.actions .primary{border-color:var(--teal);background:var(--teal);color:#05222a}
+
+[hidden]{display:none!important}
+.stage{width:min(100%,calc(max(320px,100dvh - 253px) * 1.6667))}
+.dtools{flex-wrap:wrap;justify-content:flex-end}
+.tool:disabled{opacity:.42;cursor:default}
+
+.mode-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mode-actions button{padding:12px 6px}
+.mode-actions strong,.mode-actions small{display:block}
+.mode-actions strong{font-size:20px;margin-bottom:6px}
+.mode-actions small{font-size:12px}
+.mode-actions .on{border-color:var(--teal);background:#143e51;color:#d9fffb;box-shadow:0 0 0 2px #2bd9c544}
+.observe-strip p,.tstrip span{white-space:normal}
+.metrics{flex-wrap:wrap}
+.metric{min-width:105px}
+.selftest{position:fixed;inset:72px 16px 16px;z-index:40;overflow:auto;background:#0a2535;color:#e7f6fa;border:1px solid #2bd9c5;border-radius:12px;padding:20px}
+@media(max-width:600px){
+ .wrap{padding:12px}
+ .dtop{align-items:flex-start}
+ .dtools{gap:4px}
+ .tool{padding:6px 8px;font-size:13px}
+ .hud{gap:9px}
+ .modal{padding:20px 13px}
+ .padpanel{width:calc(100vw - 32px);max-width:520px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="dtop">
+    <h1>深海<span>寻宝</span></h1>
+    <div class="dtools">
+      <button class="tool" id="padChip" aria-expanded="false">手柄</button>
+      <button class="tool" id="soundButton">声音开</button>
+      <button class="tool" id="pauseChip" disabled>暂停</button>
+      <button class="tool" id="restartChip" disabled>重开</button>
+    </div>
+  </header>
+  <aside id="padPanel" class="padpanel" hidden>
+    <b id="padStatus"></b><span id="padValues"></span><button class="tool" id="calibrate">校准 LA / RB</button>
+  </aside>
+  <section id="stage" class="stage" hidden>
+    <div class="bbar">
+      <div><div class="ph" id="phaseLabel"></div><div class="lname" id="modeTitle"></div></div>
+      <div class="hud">
+        <div><s>安全值</s><b id="safety"></b></div>
+        <div><s>航行时间</s><b id="gameTime"></b></div>
+        <div><s>正确处理</s><b id="correctCount"></b></div>
+      </div>
+    </div>
+    <div id="observeStrip" class="observe-strip" hidden>
+      <div class="obinfo"><strong id="observeCount"></strong><p>记住宝箱方向，找找礁石和目标之间哪些空隙能连起来。</p></div>
+      <div class="observe-progress" id="observeProgress"></div>
+    </div>
+    <div class="viewport">
+      <canvas id="gameCanvas" width="1000" height="600" aria-label="深海寻宝游戏画面"></canvas>
+      <div id="toast" role="status" hidden></div>
+    </div>
+    <div class="tstrip"><b id="targetName"></b><span id="targetRule"></span></div>
+    <div class="chips" aria-label="手柄操作">
+      <span class="chip"><b>左摇杆</b>航行</span>
+      <span class="chip"><b>右摇杆</b>扫描</span>
+      <span class="chip"><b class="goldb">LA</b>鲨鱼</span>
+      <span class="chip"><b class="goldb">RB</b>炸弹</span>
+      <span class="chip"><b class="goldb">双击 RB</b>水雷</span>
+      <span class="chip"><b class="goldb">双击 LA</b>金币 +1</span>
+      <span class="chip"><b class="goldb">LA + RB</b>鱼群 / 开箱</span>
+    </div>
+  </section>
+</main>
+<div id="modalShell" class="modal-shell" hidden>
+  <div id="modal" class="modal" role="dialog" aria-labelledby="modalTitle"></div>
+</div>
+<script>
+"use strict";
+
+const WIDTH = 1000, HEIGHT = 600, SHIP_RADIUS = 18, SAFETY = 3;
+const OBSERVE_SECONDS = 5, COINS_PER_RUN = 2, BONUS_PER_SAFETY = 10;
+const SHARK_SWIM_SPEED = 16;
+const SPEED = 145, SCAN_REACH = 141, CHEST_REACH = 78, DOUBLE_WINDOW = .7;
+const MODES = {
+  easy: {name:"轻松", reefDamage:false, count:[4,5], beam:86, reaction:5.2, goalTime:47},
+  standard: {name:"标准", reefDamage:true, count:[6,8], beam:76, reaction:4.2, goalTime:55},
+  challenge: {name:"挑战", reefDamage:true, count:[8,10], beam:66, reaction:3.3, goalTime:62}
+};
+const MODE_IDS = Object.keys(MODES);
+const TYPES = {
+  shark:{name:"鲨鱼", button:"LA", action:"left", radius:24, grace:0},
+  bomb:{name:"普通炸弹", button:"RB", action:"right", radius:20, grace:0, endsRunOnTimeout:true},
+  mine:{name:"水雷", button:"双击 RB", action:"right", radius:25, grace:.6, doubleTap:"RB", endsRunOnTimeout:true},
+  fish:{name:"鱼群", button:"LA + RB", action:"both", radius:26, grace:.45},
+  coin:{name:"金币", button:"双击 LA", action:"left", radius:16, doubleTap:"LA", reaction:3},
+  chest:{name:"宝箱", button:"LA + RB", action:"both", radius:25}
+};
+const $ = selector => document.querySelector(selector);
+const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+const direction = (a,b) => Math.atan2(b.y-a.y,b.x-a.x);
+const angleDiff = (a,b) => Math.atan2(Math.sin(a-b),Math.cos(a-b));
+const fmt = seconds => [Math.floor(seconds/60),Math.floor(seconds%60)].map(n=>String(n).padStart(2,"0")).join(":");
+
+function nearestPoint(point,segment){
+  const along = clamp((point.x-segment.a.x)*segment.ux+(point.y-segment.a.y)*segment.uy,0,segment.length);
+  return {x:segment.a.x+along*segment.ux,y:segment.a.y+along*segment.uy};
+}
+
+function segment(a,b,radius=0){
+  const length=dist(a,b);
+  return {a,b,length,ux:(b.x-a.x)/length,uy:(b.y-a.y)/length,radius};
+}
+
+function circleHit(origin,dx,dy,center,radius){
+  const x=center.x-origin.x,y=center.y-origin.y;
+  const forward=x*dx+y*dy, across=x*dy-y*dx;
+  if(x*x+y*y<=radius*radius) return 0;
+  if(forward<0||Math.abs(across)>radius) return Infinity;
+  return forward-Math.sqrt(Math.max(0,radius*radius-across*across));
+}
+
+// A reef segment is a capsule. The same geometry serves collision, scan and visible light.
+class SeaMap {
+  constructor(reefs){
+    this.reefs=reefs;
+    this.segments=reefs.flatMap(({points,radius})=>points.slice(1).map((p,i)=>segment(points[i],p,radius)));
+  }
+  inside(point,radius){
+    return point.x>=radius&&point.x<=WIDTH-radius&&point.y>=radius&&point.y<=HEIGHT-radius;
+  }
+  touchesReef(point,radius){
+    return this.segments.some(edge=>dist(point,nearestPoint(point,edge))<=edge.radius+radius);
+  }
+  can(point,radius){
+    return this.inside(point,radius)&&!this.touchesReef(point,radius);
+  }
+  rayDistance(origin,angle,limit,padding=0){
+    const dx=Math.cos(angle),dy=Math.sin(angle);
+    let closest=limit;
+    for(const edge of this.segments){
+      const r=edge.radius+padding;
+      closest=Math.min(closest,circleHit(origin,dx,dy,edge.a,r),circleHit(origin,dx,dy,edge.b,r));
+      const x=origin.x-edge.a.x,y=origin.y-edge.a.y;
+      const along=x*edge.ux+y*edge.uy, across=y*edge.ux-x*edge.uy;
+      if(along>=0&&along<=edge.length&&Math.abs(across)<=r) return 0;
+      const sideSpeed=dy*edge.ux-dx*edge.uy;
+      if(Math.abs(sideSpeed)<1e-8) continue;
+      const hit=(Math.sign(across)*r-across)/sideSpeed;
+      const position=along+hit*(dx*edge.ux+dy*edge.uy);
+      if(hit>=0&&hit<closest&&position>=0&&position<=edge.length) closest=hit;
+    }
+    return closest;
+  }
+  clear(a,b,padding=0){
+    const length=dist(a,b);
+    return length<1e-7||this.rayDistance(a,direction(a,b),length+1,padding)>length;
+  }
+}
+
+function randomFrom(seed){
+  let state=seed>>>0;
+  return (min,max)=>{
+    state=(Math.imul(state,1664525)+1013904223)>>>0;
+    return min+state/2**32*(max-min);
+  };
+}
+
+const REEF_LAYOUT_RETRIES=80;
+
+function shuffle(items,random){
+  for(let i=items.length-1;i>0;i--){
+    const j=Math.floor(random(0,i+1));
+    [items[i],items[j]]=[items[j],items[i]];
+  }
+  return items;
+}
+
+// Each shared boundary is clipped by the shore and by the other reef clearings.
+function sharedBoundaries(sites){
+  const edges=[];
+  for(let left=0;left<sites.length;left++){
+    for(let right=left+1;right<sites.length;right++){
+      const a=sites[left],b=sites[right],gap=dist(a,b);
+      const ux=(a.y-b.y)/gap,uy=(b.x-a.x)/gap;
+      const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+      let low=-Infinity,high=Infinity;
+      const clip=(rate,limit)=>{
+        if(rate>1e-8)high=Math.min(high,limit/rate);
+        else if(rate< -1e-8)low=Math.max(low,limit/rate);
+        else if(limit<0)high=-Infinity;
+      };
+      clip(ux,WIDTH-x);clip(-ux,x);
+      clip(uy,HEIGHT-y);clip(-uy,y);
+      for(const [index,p] of sites.entries()){
+        if(index===left||index===right)continue;
+        const dx=p.x-a.x,dy=p.y-a.y;
+        clip(ux*dx+uy*dy,(p.x*p.x+p.y*p.y-a.x*a.x-a.y*a.y)/2-x*dx-y*dy);
+      }
+      if(high-low>1){
+        edges.push({left,right,a:{x:x+ux*low,y:y+uy*low},b:{x:x+ux*high,y:y+uy*high},length:high-low,ux,uy,x,y,low,high});
+      }
+    }
+  }
+  return edges;
+}
+
+function openingPoint(edge,fraction=.5){
+  const t=edge.low+(edge.high-edge.low)*fraction;
+  return {x:edge.x+edge.ux*t,y:edge.y+edge.uy*t};
+}
+
+function routeFromParents(parents,start,end){
+  const route=[];
+  for(let at=end;at!==start;at=parents[at])route.push(at);
+  return [start,...route.reverse()];
+}
+
+function makeLayout(random,twoRoutes){
+  const sites=[];
+  const count=Math.floor(random(17,21));
+  for(let attempt=0;sites.length<count&&attempt<300;attempt++){
+    const point={x:random(55,WIDTH-55),y:random(48,HEIGHT-48)};
+    if(sites.every(site=>dist(site,point)>105))sites.push(point);
+  }
+  if(sites.length<count)return null;
+
+  const edges=sharedBoundaries(sites);
+  const candidates=shuffle(edges.filter(edge=>edge.length>=94),random);
+  const neighbors=sites.map(()=>[]);
+  const groups=sites.map((_,i)=>i);
+  for(const edge of candidates){
+    const {left,right}=edge;
+    if(groups[left]===groups[right])continue;
+    const joining=groups[right],replacing=groups[left];
+    for(let i=0;i<groups.length;i++)if(groups[i]===joining)groups[i]=replacing;
+    neighbors[left].push(right);
+    neighbors[right].push(left);
+    edge.open=true;
+    edge.point=openingPoint(edge,random(.45,.55));
+  }
+  if(groups.some(group=>group!==groups[0]))return null;
+
+  // Start and treasure are sampled from the maze's ends. A second route uses one cross-connection.
+  const leaves=shuffle(sites.map((_,id)=>id).filter(id=>neighbors[id].length===1),random);
+  for(const start of leaves){
+    const parents=Array(count).fill(-1),depth=Array(count).fill(0),queue=[start];
+    parents[start]=start;
+    for(let i=0;i<queue.length;i++){
+      const at=queue[i];
+      for(const next of neighbors[at]){
+        if(parents[next]!==-1)continue;
+        parents[next]=at;
+        depth[next]=depth[at]+1;
+        queue.push(next);
+      }
+    }
+    for(const end of leaves){
+      if(depth[end]<5||depth[end]>8||dist(sites[start],sites[end])<490)continue;
+      const primary=routeFromParents(parents,start,end);
+      const turns=primary.slice(1,-1).filter((id,i)=>Math.abs(angleDiff(
+        direction(sites[primary[i]],sites[id]),direction(sites[id],sites[primary[i+2]])
+      ))>.64);
+      if(turns.length<2)continue;
+      const alternative=twoRoutes?candidates.find(edge=>{
+        if(edge.open||(edge.left!==end&&edge.right!==end))return false;
+        const other=edge.left===end?edge.right:edge.left;
+        const route=routeFromParents(parents,start,other);
+        return !route.includes(end)&&route.length>=5&&route.length<=9&&
+          route.filter(id=>!primary.includes(id)).length>=2;
+      }):null;
+      if(twoRoutes&&!alternative)continue;
+      const paths=[primary];
+      if(alternative){
+        const other=alternative.left===end?alternative.right:alternative.left;
+        paths.push([...routeFromParents(parents,start,other),end]);
+      }
+      const through=new Set(paths.flat());
+      const deadEnds=leaves.filter(id=>!through.has(id)&&depth[id]>=3);
+      const forks=[...through].filter(id=>neighbors[id].some(next=>!through.has(next)));
+      if(deadEnds.length<3||forks.length<2)continue;
+
+      if(alternative){
+        alternative.open=true;
+        alternative.point=openingPoint(alternative,random(.45,.55));
+        const other=alternative.left===end?alternative.right:alternative.left;
+        neighbors[end].push(other);
+        neighbors[other].push(end);
+      }
+      const reefs=[];
+      const addShards=(a,b,keepTips=false)=>{
+        const axis=segment(a,b);
+        const pieces=Math.max(1,Math.round(axis.length/random(44,78)));
+        const cuts=[0];
+        for(let i=1;i<pieces;i++)cuts.push(axis.length*(i+random(-.18,.18))/pieces);
+        cuts.push(axis.length);
+        for(let i=0;i<pieces;i++){
+          const length=cuts[i+1]-cuts[i];
+          const inset=()=>Math.min(random(13,19),length*.26);
+          const from=cuts[i]+(keepTips&&i===0?0:inset());
+          const to=cuts[i+1]-(keepTips&&i===pieces-1?0:inset());
+          const bend=random(-1,1)*Math.min(22,length*.36);
+          const point=(t,offset=0)=>({x:a.x+axis.ux*t-axis.uy*offset,y:a.y+axis.uy*t+axis.ux*offset});
+          const points=[point(from),point(from+(to-from)*random(.32,.68),bend),point(to)];
+          reefs.push({points,radius:random(8,14)});
+        }
+      };
+      const entrances=[];
+      for(const edge of edges){
+        if(!edge.open){
+          addShards(edge.a,edge.b);
+          continue;
+        }
+        if(edge.left!==end&&edge.right!==end)continue;
+        const home=edge.point;
+        const other=edge.left===end?edge.right:edge.left;
+        const space=Math.min(dist(home,edge.a),dist(home,edge.b));
+        if(space<41)return null;
+        const half=Math.min(space-4,random(41,47));
+        const a={x:home.x-edge.ux*half,y:home.y-edge.uy*half};
+        const b={x:home.x+edge.ux*half,y:home.y+edge.uy*half};
+        addShards(edge.a,a,true);
+        addShards(b,edge.b,true);
+        entrances.push({a,b,home,angle:direction(sites[end],sites[other])});
+      }
+
+      const map=new SeaMap(reefs);
+      const channels=edges.filter(edge=>edge.open).map(({left,right,point})=>[sites[left],point,sites[right]]);
+      if(channels.some(([a,opening,b])=>!map.can(opening,SHIP_RADIUS+8)||
+        !map.clear(a,opening,SHIP_RADIUS+8)||!map.clear(opening,b,SHIP_RADIUS+8)))return null;
+
+      // Loose rocks use available space along the shore and among the clearings.
+      for(let i=0,placed=0;i<100&&placed<10;i++){
+        const point={x:random(15,WIDTH-15),y:random(15,HEIGHT-15)};
+        const angle=random(0,Math.PI*2),length=random(22,55);
+        const tip=offset=>({x:point.x+Math.cos(angle)*offset,y:point.y+Math.sin(angle)*offset});
+        const middle={x:point.x+random(-8,8),y:point.y+random(-8,8)};
+        const points=[tip(-length/2),middle,tip(length/2)],radius=random(7,15);
+        if(!map.can(point,radius+12))continue;
+        const rock=new SeaMap([{points,radius}]);
+        if(channels.some(([a,mid,b])=>!rock.clear(a,mid,SHIP_RADIUS+12)||
+          !rock.clear(mid,b,SHIP_RADIUS+12)))continue;
+        reefs.push({points,radius});
+        placed++;
+      }
+      const routes=paths.map(path=>path.flatMap((id,index)=>{
+        if(index===0)return [sites[id]];
+        const prev=path[index-1];
+        const edge=edges.find(edge=>edge.open&&((edge.left===id&&edge.right===prev)||(edge.left===prev&&edge.right===id)));
+        return [edge.point,sites[id]];
+      }));
+      return {reefs,start:sites[start],chest:sites[end],routes,entrances,deadEnds:deadEnds.map(id=>sites[id])};
+    }
+  }
+  return null;
+}
+
+function travelLine(route){
+  let length=0;
+  const edges=route.slice(1).map((point,index)=>{
+    const edge={...segment(route[index],point),from:length};
+    length+=edge.length;
+    return edge;
+  });
+  return {length,edges,at(distance){
+    const edge=edges.find(s=>distance<=s.from+s.length)||edges.at(-1);
+    const step=clamp(distance-edge.from,0,edge.length);
+    return {x:edge.a.x+step*edge.ux,y:edge.a.y+step*edge.uy};
+  }};
+}
+
+function patrolPoint(target,amount){
+  return {x:target.home.x+amount*target.patrol.x,y:target.home.y+amount*target.patrol.y};
+}
+
+function safeApproach(map,line,target,progress){
+  const poses=[-1,0,1].map(value=>patrolPoint(target,value));
+  return [76,92,109,123].some(back=>{
+    const position=line.at(progress-back);
+    return map.can(position,SHIP_RADIUS+6)&&poses.every(p=>
+      dist(position,p)>SHIP_RADIUS+target.r+8&&dist(position,p)<SCAN_REACH-2&&map.clear(position,p));
+  });
+}
+
+function populate(layout,random,count){
+  if(!layout)return null;
+  const {reefs,routes,entrances,start,chest,deadEnds}=layout;
+  const map=new SeaMap(reefs),lines=routes.map(travelLine);
+  const targets=[];
+  const pool=["shark","bomb","mine","fish"];
+  const types=shuffle([...pool],random);
+  function candidate(type,home,angle,guard=false){
+    const r=TYPES[type].radius;
+    const mobile=type==="shark"||type==="fish";
+    const mobility=mobile?(guard?random(6,9):random(11,19)):0;
+    const target={type,home,r,guardsTreasure:guard,
+      patrol:{x:Math.cos(angle)*mobility,y:Math.sin(angle)*mobility},
+      pace:random(.65,.9),offset:random(0,Math.PI*2)};
+    const low=patrolPoint(target,-1),high=patrolPoint(target,1);
+    return map.can(low,r+3)&&map.can(high,r+3)&&map.clear(low,high,r+3)?target:null;
+  }
+  for(const [index,entry] of entrances.entries()){
+    const target=candidate(types[index],entry.home,entry.angle,true);
+    if(!target)return null;
+    // Expanded guard and reef collision shapes must overlap for the whole patrol.
+    const guardReach=2*SHIP_RADIUS+target.r-3;
+    const guardsOpening=target.type==="shark"
+      ?[entry.a,entry.b].every(tip=>dist(target.home,tip)+Math.hypot(target.patrol.x,target.patrol.y)<guardReach)
+      :[-1,1].every(t=>[entry.a,entry.b].every(tip=>dist(patrolPoint(target,t),tip)<guardReach));
+    if(!guardsOpening)return null;
+    const line=lines[routes.findIndex(route=>route.at(-2)===entry.home)];
+    if(!line||!safeApproach(map,line,target,line.edges.at(-1).from))return null;
+    targets.push(target);
+  }
+
+  for(let i=targets.length;i<count;i++){
+    const type=types[i]||pool[Math.floor(random(0,pool.length))];
+    let target=null;
+    // Put one optional encounter at the far end of a real cul-de-sac.
+    if(i===count-1){
+      for(const site of shuffle([...deadEnds],random)){
+        if(dist(start,site)<190||dist(chest,site)<155||targets.some(o=>dist(site,o.home)<94))continue;
+        target=candidate(type,site,random(0,Math.PI*2));
+        if(target)break;
+      }
+    }
+    for(let attempt=0;!target&&attempt<70;attempt++){
+      const line=lines[(i+attempt)%lines.length];
+      const progress=random(145,line.edges.at(-1).from-100);
+      const home=line.at(progress);
+      if(dist(start,home)<149||dist(chest,home)<135||targets.some(o=>dist(home,o.home)<93))continue;
+      const placed=candidate(type,home,random(0,Math.PI*2));
+      if(placed&&safeApproach(map,line,placed,progress))target=placed;
+    }
+    if(!target)return null;
+    targets.push(target);
+  }
+  for(let i=0;i<COINS_PER_RUN;i++){
+    let coin=null;
+    for(let attempt=0;!coin&&attempt<80;attempt++){
+      const line=lines[(i+attempt)%lines.length];
+      const progress=random(115,line.edges.at(-1).from-75);
+      const home=line.at(progress);
+      if(dist(start,home)<110||dist(chest,home)<125||
+         targets.some(o=>dist(home,o.home)<(o.type==="coin"?112:76)))continue;
+      const placed=candidate("coin",home,0);
+      if(placed&&safeApproach(map,line,placed,progress))coin=placed;
+    }
+    if(!coin)return null;
+    targets.push(coin);
+  }
+  return {...layout,map,targets,count};
+}
+
+function generateMap(mode,seed){
+  const cfg=MODES[mode],random=randomFrom(seed);
+  const count=Math.floor(random(cfg.count[0],cfg.count[1]+1));
+  const twoRoutes=random(0,1)<.43;
+  for(let attempt=0;attempt<REEF_LAYOUT_RETRIES;attempt++){
+    const chart=populate(makeLayout(random,twoRoutes),random,count);
+    if(chart)return chart;
+  }
+  // A fresh seed keeps retries varied even if a particular series cannot fit the layout.
+  const retry=randomFrom(seed^0x85ebca6b);
+  for(let attempt=0;attempt<REEF_LAYOUT_RETRIES;attempt++){
+    const chart=populate(makeLayout(retry,false),retry,count);
+    if(chart)return chart;
+  }
+  throw new Error("无法生成可通行的海域");
+}
+
+function inRange(g,target){
+  return dist(g.ship,target)<=(target.type==="chest"?CHEST_REACH:SCAN_REACH);
+}
+
+function illuminated(g,target){
+  if(!inRange(g,target)) return false;
+  const close=dist(g.ship,target)<2;
+  return (close||Math.abs(angleDiff(direction(g.ship,target),g.ship.light))<=g.halfBeam)
+    &&g.chart.map.clear(g.ship,target);
+}
+
+const store={prefs:{muted:false}};
+class Sound{
+ constructor(){this.ctx=null}
+ unlock(){
+  try{
+    if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)();
+    if(this.ctx.state==="suspended")this.ctx.resume().catch(()=>{});
+  }catch(e){}
+ }
+ play(type){
+  if(store.prefs.muted||!this.ctx||this.ctx.state!=="running")return;
+  const patterns={ok:[520,700],hit:[260,210],notice:[380,430],win:[440,554,659,880]};
+  const notes=patterns[type]||patterns.ok;
+  notes.forEach((f,i)=>{
+    const t=this.ctx.currentTime+i*.11;
+    const osc=this.ctx.createOscillator(),gain=this.ctx.createGain();
+    osc.type="sine";osc.frequency.value=f;
+    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.035,t+.018);
+    gain.gain.exponentialRampToValueAtTime(.001,t+.18);
+    osc.connect(gain);gain.connect(this.ctx.destination);osc.start(t);osc.stop(t+.2);
+  });
+ }
+}
+const sound=new Sound();
+
+
+
+const CHORD_WINDOW=.3, PROTECTION=1.2;
+const IDLE_CONTROLS={move:{x:0,y:0},light:{x:0,y:0},left:false,right:false};
+
+class ButtonResolver {
+  constructor(execute){this.execute=execute;this.pending=null}
+  press(side,time,target){
+    const previous=this.pending;
+    if(previous){
+      this.pending=null;
+      if(previous.side!==side&&previous.target===target&&time-previous.time<=CHORD_WINDOW+1e-8){
+        this.execute("both",time,target);
+        return;
+      }
+      this.execute(previous.side,previous.time,previous.target);
+    }
+    this.pending={side,time,target};
+  }
+  update(time){
+    const previous=this.pending;
+    if(previous&&time-previous.time>=CHORD_WINDOW){
+      this.pending=null;
+      this.execute(previous.side,previous.time,previous.target);
+    }
+  }
+}
+
+function chooseTarget(g,visible){
+  return visible.filter(o=>!o.resolved).map(o=>({
+    object:o,angle:dist(g.ship,o)<2?0:Math.abs(angleDiff(direction(g.ship,o),g.ship.light)),
+    distance:dist(g.ship,o)
+  })).sort((a,b)=>a.angle-b.angle||a.distance-b.distance)[0]?.object||null;
+}
+
+class Voyage {
+  constructor(mode,seed,hooks={}){
+    this.mode=mode;
+    this.cfg=MODES[mode];
+    this.halfBeam=this.cfg.beam*Math.PI/360;
+    this.chart=generateMap(mode,seed);
+    const heading=this.chart.start.x<WIDTH/2?0:Math.PI;
+    this.ship={...this.chart.start,heading,light:heading};
+    this.objects=this.chart.targets.map(({home,...target},id)=>({
+      ...target,...home,home,id,noticedAt:null,deadline:null,resolved:false,missed:false,first:null
+    }));
+    this.treasure={...this.chart.chest,id:this.objects.length,type:"chest",r:TYPES.chest.radius};
+    this.objects.push(this.treasure);
+    this.phase="observe";
+    this.previousPhase=null;
+    this.time=0;
+    this.observeElapsed=0;
+    this.hp=SAFETY;
+    this.protectedUntil=0;
+    this.target=null;
+    this.visible=[];
+    this.stats={correct:0,errors:0,missed:0,collisions:0,coins:0,reactions:[]};
+    this.effects=[];
+    this.buttons=new ButtonResolver((action,stamp,id)=>this.action(action,stamp,id));
+    this.previousButtons=IDLE_CONTROLS;
+    this.controlsReady=false;
+    this.tell=hooks.notify||toast;
+    this.sound=hooks.sound||(type=>sound.play(type));
+    this.onEnd=hooks.onEnd||showResult;
+    this.moveFish();
+  }
+  resetControls(){
+    this.buttons.pending=null;
+    this.controlsReady=false;
+    this.previousButtons=IDLE_CONTROLS;
+    for(const target of this.objects) target.first=null;
+  }
+  markMiss(o){
+    if(o.missed) return;
+    o.missed=true;
+    if(o.type==="coin"){
+      o.resolved=true;
+      o.first=null;
+      if(this.target===o)this.tell("金币超时，已消失。");
+      return;
+    }
+    this.stats.missed++;
+    const type=TYPES[o.type];
+    if(type.endsRunOnTimeout){
+      this.finish(false,type.name+"未及时解除");
+      return;
+    }
+    // Every target can cost one safety point on timeout, even during collision protection.
+    this.hp--;
+    this.protectedUntil=Math.max(this.protectedUntil,this.time+PROTECTION);
+    this.feedback(type.name+"反应超时，安全值减一。",o,"hit");
+    if(this.hp===0)this.finish(false,type.name+"反应超时，安全值用完了");
+  }
+  feedback(text,o,type){
+    this.tell(text);
+    this.sound(type);
+    this.effects.push({x:o.x,y:o.y,time:this.time,type});
+  }
+  damage(type,target){
+    if(this.time<this.protectedUntil) return;
+    this.hp--;
+    this.stats.collisions++;
+    this.protectedUntil=this.time+PROTECTION;
+    this.feedback(type==="reef"?"碰到礁石，安全值减一。找一找缺口。":"潜艇碰到了"+TYPES[type].name+"。",this.ship,"hit");
+    if(target&&!target.guardsTreasure&&!TYPES[target.type].endsRunOnTimeout){
+      target.resolved=true;
+      target.resolvedAt=this.time;
+      target.outcome="已离开";
+    }
+    if(this.hp===0) this.finish(false);
+  }
+  action(action,stamp,id){
+    if(this.phase!=="sailing") return;
+    const o=this.objects[id];
+    if(o&&(o.resolved||this.target!==o||!illuminated(this,o))){
+      this.tell("请重新照准目标。");
+      return;
+    }
+    if(!o||action!==TYPES[o.type].action){
+      this.stats.errors++;
+      this.sound("notice");
+      this.tell(o?TYPES[o.type].name+" · "+TYPES[o.type].button:"先用探照灯照准目标。");
+      return;
+    }
+    if(o.type==="chest"){
+      if(!this.objects.some(target=>target.guardsTreasure&&target.resolved)){
+        this.tell("先处理挡在宝箱入口的目标。");
+        return;
+      }
+      const expired=this.objects.find(target=>TYPES[target.type].endsRunOnTimeout&&!target.resolved&&
+        target.deadline!==null&&this.time>target.deadline+1e-8);
+      if(expired){
+        this.markMiss(expired);
+        return;
+      }
+      this.finish(true);
+      return;
+    }
+    const late=stamp>o.deadline+1e-8;
+    if(o.type==="coin"&&late){
+      this.markMiss(o);
+      return;
+    }
+    const {doubleTap}=TYPES[o.type];
+    if(doubleTap){
+      if(o.first===null||stamp-o.first>DOUBLE_WINDOW+1e-8){
+        o.first=stamp;
+        this.tell("再按一次 "+doubleTap+"。");
+        return;
+      }
+      o.first=null;
+    }
+    if(late)this.markMiss(o);
+    if(this.phase!=="sailing")return;
+    if(!o.missed) this.stats.reactions.push(Math.max(0,stamp-o.noticedAt));
+    o.resolved=true;
+    o.resolvedAt=this.time;
+    this.stats.correct++;
+    if(o.type==="coin"){
+      this.hp++;
+      this.stats.coins++;
+      this.feedback("拾取金币，安全值 +1。",o,"ok");
+    }else{
+      this.feedback({shark:"鲨鱼让开了航道。",bomb:"炸弹已解除。",mine:"水雷已解除。",fish:"鱼群游开了。"}[o.type],o,"ok");
+    }
+  }
+  moveAxis(axis,amount){
+    if(!amount) return;
+    const next={...this.ship,[axis]:this.ship[axis]+amount};
+    if(!this.chart.map.inside(next,SHIP_RADIUS)) return;
+    if(this.chart.map.touchesReef(next,SHIP_RADIUS)){
+      if(this.cfg.reefDamage)this.damage("reef");
+      else this.showBlockNotice("碰到礁石了，沿礁石找缺口。");
+      return;
+    }
+    const obstructing=this.objects.find(o=>!o.resolved&&o.type!=="chest"&&o.type!=="coin"&&
+      dist(next,o)<SHIP_RADIUS+o.r&&dist(next,o)<=dist(this.ship,o));
+    if(obstructing){
+      if(obstructing.type==="fish"){
+        this.showBlockNotice("照准鱼群，按 LA + RB 让它们游开。");
+      }else{
+        this.damage(obstructing.type,obstructing);
+      }
+      return;
+    }
+    this.ship[axis]=next[axis];
+  }
+  showBlockNotice(message){
+    if(this.time<(this.blockNoticeUntil||0)) return;
+    this.tell(message);
+    this.blockNoticeUntil=this.time+2;
+  }
+  moveFish(){
+    const elapsed=this.observeElapsed+this.time;
+    for(const fish of this.objects){
+      if(fish.type!=="fish"||fish.resolved)continue;
+      Object.assign(fish,patrolPoint(fish,Math.sin(elapsed*fish.pace+fish.offset)));
+    }
+  }
+  moveShark(shark,dt){
+    const range=Math.hypot(shark.patrol.x,shark.patrol.y);
+    const reach=dist(shark.home,this.ship);
+    const scale=reach>range?range/reach:1;
+    const destination={
+      x:shark.home.x+(this.ship.x-shark.home.x)*scale,
+      y:shark.home.y+(this.ship.y-shark.home.y)*scale
+    };
+    const distance=dist(shark,destination);
+    if(distance===0)return;
+    const step=Math.min(1,dt*SHARK_SWIM_SPEED/distance);
+    const next={
+      x:shark.x+(destination.x-shark.x)*step,
+      y:shark.y+(destination.y-shark.y)*step
+    };
+    const map=this.chart.map;
+    if(map.can(next,shark.r)&&map.clear(shark,next,shark.r))Object.assign(shark,next);
+  }
+  scan(dt){
+    this.visible=[];
+    let noticed=false;
+    for(const o of this.objects){
+      let lit=illuminated(this,o);
+      if(lit&&o.type!=="chest"&&!o.resolved&&o.noticedAt===null){
+        o.noticedAt=this.time;
+        const type=TYPES[o.type];
+        o.deadline=this.time+(type.reaction??this.cfg.reaction+type.grace);
+        noticed=true;
+      }
+      if(!o.resolved&&o.type==="shark"&&o.noticedAt!==null){
+        this.moveShark(o,dt);
+        lit=illuminated(this,o);
+      }
+      if(lit)this.visible.push(o);
+    }
+    if(noticed)this.sound("notice");
+    this.target=chooseTarget(this,this.visible);
+  }
+  update(dt,controls=IDLE_CONTROLS){
+    if(this.phase==="observe"){
+      this.observeElapsed=Math.min(OBSERVE_SECONDS,this.observeElapsed+dt);
+      this.moveFish();
+      if(this.observeElapsed>=OBSERVE_SECONDS-1e-8){
+        this.phase="sailing";
+        this.resetControls();
+        this.tell("用灯光看清前方，找能连起来的空隙。");
+      }
+      return;
+    }
+    if(this.phase!=="sailing") return;
+    this.time+=dt;
+    const neutral=!controls.left&&!controls.right&&Math.hypot(controls.move.x,controls.move.y)<.1;
+    if(neutral) this.controlsReady=true;
+    if(this.controlsReady){
+      const {move,light}=controls;
+      if(Math.hypot(light.x,light.y)>.12) this.ship.light+=angleDiff(Math.atan2(light.y,light.x),this.ship.light)*Math.min(1,dt*16);
+      if(Math.hypot(move.x,move.y)>.1){
+        this.ship.heading+=angleDiff(Math.atan2(move.y,move.x),this.ship.heading)*Math.min(1,dt*13);
+        const speed=this.time<this.protectedUntil?SPEED*.56:SPEED;
+        this.moveAxis("x",move.x*dt*speed);
+        if(this.phase!=="sailing") return;
+        this.moveAxis("y",move.y*dt*speed);
+        if(this.phase!=="sailing") return;
+      }
+    }
+    this.moveFish();
+    this.scan(dt);
+    if(this.controlsReady){
+      const id=this.target?.id??null;
+      if(controls.left&&!this.previousButtons.left) this.buttons.press("left",this.time,id);
+      if(controls.right&&!this.previousButtons.right) this.buttons.press("right",this.time,id);
+      this.previousButtons=controls;
+    }
+    this.buttons.update(this.time);
+    if(this.phase!=="sailing") return;
+    for(const o of this.objects){
+      if(o.type==="chest"||o.resolved) continue;
+      const pending=this.buttons.pending;
+      const type=TYPES[o.type];
+      // Let a timely press finish the chord window using the original press timestamp.
+      const matchingPress=pending?.target===o.id&&pending.side===type.action;
+      const pendingDoubleTap=matchingPress&&o.first!==null&&pending.time-o.first<=DOUBLE_WINDOW+1e-8;
+      const pendingOnTime=matchingPress&&pending.time<=o.deadline+1e-8&&(!type.doubleTap||pendingDoubleTap);
+      if(o.deadline!==null&&this.time>o.deadline+1e-8&&!pendingOnTime)this.markMiss(o);
+      if(this.phase!=="sailing")return;
+      if(o.first!==null&&this.time-o.first>DOUBLE_WINDOW&&
+         !pendingDoubleTap){
+        o.first=null;
+        if(this.target===o)this.tell("双击间隔较长，连按两次 "+type.doubleTap+" 再试试。");
+      }
+      if(o.type==="shark"&&dist(this.ship,o)<SHIP_RADIUS+o.r) this.damage(o.type,o);
+      if(this.phase!=="sailing") return;
+    }
+    this.target=chooseTarget(this,this.visible);
+    this.effects=this.effects.filter(e=>this.time-e.time<.7);
+  }
+  finish(success,failureReason="安全值用完了"){
+    if(this.phase!=="sailing") return;
+    const {correct,errors,missed,collisions,coins,reactions}=this.stats;
+    const average=reactions.length?reactions.reduce((sum,t)=>sum+t,0)/reactions.length:null;
+    const handled=correct-coins;
+    const attempts=handled+errors+missed;
+    const timely=reactions.length-coins;
+    const safetyBonus=Math.max(0,this.hp-SAFETY)*BONUS_PER_SAFETY;
+    const score=Math.round(30*Math.min(this.hp,SAFETY)/SAFETY+25*(attempts?handled/attempts:0)+
+      20*timely/this.chart.count+(success?15+10*Math.min(1,this.cfg.goalTime/Math.max(this.time,1)):0))+safetyBonus;
+    this.result={success,failureReason:success?null:failureReason,correct,errors,missed,collisions,coins,
+      average,score,safetyBonus,time:this.time,hp:this.hp,date:Date.now()};
+    this.phase="done";
+    this.resetControls();
+    this.sound(success?"win":"notice");
+    this.onEnd(this);
+  }
+}
+
+function roundRect(c,x,y,w,h,r,fill,stroke){
+ c.beginPath();c.roundRect(x,y,w,h,r);
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.strokeStyle=stroke;c.stroke()}
+}
+function label(c,text,x,y,color="#d8f3f0"){
+ c.save();c.font="bold 16px sans-serif";c.textAlign="center";
+ const w=c.measureText(text).width+24;
+ roundRect(c,x-w/2,y-18,w,29,9,"#04161Fe8");
+ c.fillStyle=color;c.fillText(text,x,y+5);c.restore();
+}
+function fishShape(c,x,y,size,color){
+ c.fillStyle=color;c.beginPath();c.ellipse(x,y,size,size*.55,0,0,Math.PI*2);c.fill();
+ c.beginPath();c.moveTo(x-size*.7,y);c.lineTo(x-size*1.5,y-size*.6);c.lineTo(x-size*1.5,y+size*.6);c.closePath();c.fill();
+ c.fillStyle="#183e50";c.beginPath();c.arc(x+size*.45,y-size*.12,Math.max(1,size*.12),0,Math.PI*2);c.fill();
+}
+function lock(c,x,y,open){
+ c.strokeStyle=open?"#8ce7b7":"#f6daa4";c.fillStyle=open?"#376e66":"#c9944d";c.lineWidth=2;
+ c.beginPath();c.arc(x+(open?3:0),y-4,4,Math.PI,0);c.stroke();
+ roundRect(c,x-5,y-4,10,10,2,c.fillStyle,c.strokeStyle);
+ c.fillStyle="#24444c";c.fillRect(x-1,y,2,3);
+}
+function drawObject(c,o,g,selected=false,observation=false){
+ if(o.type==="coin"&&o.resolved)return;
+ c.save();
+ const elapsed=g.time-(o.resolvedAt||0);
+ if(o.resolved&&["shark","fish"].includes(o.type)){
+  c.globalAlpha=clamp(1-elapsed/1.6,0,1);c.translate(elapsed*30,-elapsed*18);
+ }
+ if(o.resolved&&["shark","fish"].includes(o.type)&&elapsed>1.6){c.restore();return}
+ c.translate(o.x,o.y);
+ if(selected&&!o.resolved){
+  c.strokeStyle=inRange(g,o)?"#9bf0cf":"#b0d8df";
+  c.lineWidth=2;c.beginPath();c.arc(0,0,o.r+10,0,Math.PI*2);c.stroke();
+  c.fillStyle="#9bf0cf";c.beginPath();c.arc(0,-o.r-13,3,0,Math.PI*2);c.fill();
+ }
+ if(o.type==="shark"){
+  c.fillStyle="#83bfcf";
+  c.beginPath();c.moveTo(-18,0);c.lineTo(-39,-16);c.lineTo(-39,16);c.closePath();c.fill();
+  c.beginPath();c.moveTo(-6,-10);c.lineTo(4,-28);c.lineTo(14,-11);c.closePath();c.fill();
+  c.beginPath();c.ellipse(0,0,27,14,0,0,Math.PI*2);c.fill();
+  c.fillStyle="#b9e4e7";c.beginPath();c.ellipse(5,7,18,5,0,0,Math.PI*2);c.fill();
+  c.fillStyle="#12374a";c.beginPath();c.arc(15,-4,2.5,0,Math.PI*2);c.fill();
+  c.strokeStyle="#356477";c.lineWidth=1.7;c.beginPath();c.moveTo(15,6);c.quadraticCurveTo(20,10,25,4);c.stroke();
+ }else if(o.type==="bomb"){
+  c.strokeStyle="#d3dce2";c.lineWidth=4;c.beginPath();c.moveTo(0,-17);c.lineTo(0,-25);c.lineTo(7,-25);c.stroke();
+  c.fillStyle=o.resolved?"#4b9a86":"#8d9eae";c.beginPath();c.arc(0,0,18,0,Math.PI*2);c.fill();
+  c.strokeStyle=o.resolved?"#95e3ba":"#d3dfe5";c.lineWidth=2;c.stroke();
+  c.fillStyle="#dce9e8";c.beginPath();c.arc(-6,-6,4,0,Math.PI*2);c.fill();
+  if(!o.resolved){c.strokeStyle="#516978";c.lineWidth=3;c.beginPath();c.moveTo(-7,6);c.lineTo(7,6);c.stroke()}
+ }else if(o.type==="mine"){
+  c.strokeStyle=o.resolved?"#6fc7a6":"#bcaaa9";c.lineWidth=4;c.lineCap="round";
+  for(let k=0;k<8;k++){
+   const a=k*Math.PI/4;c.beginPath();c.moveTo(Math.cos(a)*19,Math.sin(a)*19);
+   c.lineTo(Math.cos(a)*29,Math.sin(a)*29);c.stroke();
+  }
+  c.fillStyle=o.resolved?"#386f6d":"#786f86";c.beginPath();c.arc(0,0,22,0,Math.PI*2);c.fill();
+  c.strokeStyle=o.resolved?"#9ce4ba":"#d5c4d0";c.lineWidth=2;c.stroke();
+  lock(c,-8,3,o.resolved||o.first!==null);lock(c,8,3,o.resolved);
+ }else if(o.type==="fish"){
+  fishShape(c,-15,-10,10,"#f4d386");
+  fishShape(c,13,0,10,"#f9ad9c");
+  fishShape(c,-7,12,9,"#8ce0ce");
+ }else if(o.type==="coin"){
+  c.lineWidth=2.5;
+  c.fillStyle="#edaa39";c.strokeStyle="#ffdf86";
+  c.beginPath();c.arc(0,0,17,0,Math.PI*2);c.fill();c.stroke();
+  c.strokeStyle="#ab6426";c.lineWidth=1.5;
+  c.beginPath();c.arc(0,0,12,0,Math.PI*2);c.stroke();
+  c.fillStyle="#fff3b4";
+  c.beginPath();c.moveTo(0,-8);c.lineTo(5,0);c.lineTo(0,8);c.lineTo(-5,0);c.closePath();c.fill();
+ }else if(o.type==="chest"){
+  c.fillStyle="#dca24f";c.strokeStyle="#ffe1a1";c.lineWidth=2.5;
+  c.beginPath();c.moveTo(-25,-3);c.quadraticCurveTo(-25,-26,0,-26);
+  c.quadraticCurveTo(25,-26,25,-3);c.closePath();c.fill();c.stroke();
+  roundRect(c,-25,-3,50,31,4,"#b97a40","#ffda8e");
+  c.strokeStyle="#ffdd8e";c.lineWidth=5;
+  c.beginPath();c.moveTo(-15,-20);c.lineTo(-15,27);c.moveTo(15,-20);c.lineTo(15,27);c.stroke();
+  roundRect(c,-5,1,10,12,2,"#ffe6a7");
+ }
+ if(o.resolved&&["bomb","mine"].includes(o.type)){
+  c.strokeStyle="#b4f7d1";c.lineWidth=3;c.beginPath();c.moveTo(-7,0);c.lineTo(-1,6);c.lineTo(10,-7);c.stroke();
+  label(c,o.outcome||"已解除",0,43,"#b4f7d1");
+ }else if(o.type==="mine"&&o.first!==null){
+  label(c,"1/2",0,47,"#ffe0a0");
+ }else if(observation||selected){
+  label(c,TYPES[o.type].name,0,o.r+29,selected?"#b6f8df":"#d2e9ea");
+ }
+ if(o.deadline!=null&&!o.resolved){
+  const y=o.y<66?o.r+56:-o.r-21;
+  label(c,targetStatus(g,o),0,y,o.missed?"#ffc0ae":"#ffe1a4");
+ }
+ c.restore();
+}
+function drawSub(c,ship,protectedState=false){
+ c.save();c.translate(ship.x,ship.y);c.rotate(ship.heading);
+ c.fillStyle="#73c8bb";c.beginPath();c.moveTo(-21,0);c.lineTo(-35,-12);c.lineTo(-35,12);c.closePath();c.fill();
+ roundRect(c,-10,-23,22,11,4,"#d5a14d");
+ c.strokeStyle="#ffda84";c.lineWidth=4;c.lineCap="round";c.beginPath();c.moveTo(0,-23);c.lineTo(0,-31);c.lineTo(12,-31);c.stroke();
+ const gr=c.createLinearGradient(0,-17,0,17);gr.addColorStop(0,"#ffe6a0");gr.addColorStop(1,"#dfa34a");
+ c.fillStyle=gr;c.beginPath();c.ellipse(0,0,27,17,0,0,Math.PI*2);c.fill();
+ c.strokeStyle="#ffedb7";c.lineWidth=2;c.stroke();
+ c.fillStyle="#256580";c.beginPath();c.arc(11,0,10,0,Math.PI*2);c.fill();
+ c.strokeStyle="#fff0bc";c.lineWidth=3;c.stroke();
+ c.fillStyle="#9fe6e4";c.beginPath();c.arc(14,-3,4,0,Math.PI*2);c.fill();
+ c.strokeStyle="#a97836";c.lineWidth=2;c.beginPath();c.moveTo(-16,7);c.lineTo(-6,7);c.stroke();
+ if(protectedState){
+  c.strokeStyle="#b5e7dc";c.lineWidth=2;c.beginPath();c.ellipse(0,0,39,30,0,0,Math.PI*2);c.stroke();
+ }
+ c.restore();
+ c.save();c.translate(ship.x,ship.y);c.rotate(ship.light);
+ c.fillStyle="#d3f6ce";c.beginPath();c.arc(28,0,4,0,Math.PI*2);c.fill();c.restore();
+}
+
+
+const canvas=$("#gameCanvas"),ctx=canvas.getContext("2d");
+const terrain=document.createElement("canvas"),water=terrain.getContext("2d");
+terrain.width=WIDTH;terrain.height=HEIGHT;
+const fog=document.createElement("canvas"),shade=fog.getContext("2d");
+fog.width=WIDTH;fog.height=HEIGHT;
+let game=null, mode="standard", screen="modes", lastFrame=performance.now();
+let toastUntil=0;
+
+function drawTerrain(g){
+  const gradient=water.createLinearGradient(0,0,0,HEIGHT);
+  gradient.addColorStop(0,"#173b4b");gradient.addColorStop(1,"#0f2a3b");
+  water.fillStyle=gradient;water.fillRect(0,0,WIDTH,HEIGHT);
+  for(let i=0;i<180;i++){
+    water.fillStyle=i%3?"#a4d2c522":"#b5dfd944";
+    water.fillRect((i*173+41)%WIDTH,(i*97+27)%HEIGHT,1+i%3,1+i%2);
+  }
+  for(const reef of g.chart.reefs){
+    water.beginPath();
+    water.moveTo(reef.points[0].x,reef.points[0].y);
+    for(const point of reef.points.slice(1)) water.lineTo(point.x,point.y);
+    water.lineCap="round";water.lineJoin="round";
+    water.lineWidth=reef.radius*2;water.strokeStyle="#375563";water.stroke();
+    water.save();
+    water.translate(-reef.radius*.12,-reef.radius*.22);
+    water.beginPath();water.moveTo(reef.points[0].x,reef.points[0].y);
+    for(const point of reef.points.slice(1))water.lineTo(point.x,point.y);
+    water.lineWidth=reef.radius*1.35;water.strokeStyle="#64818a";water.stroke();
+    water.restore();
+  }
+}
+
+function drawFog(g){
+  const {x,y,light}=g.ship, map=g.chart.map, c=shade;
+  c.globalCompositeOperation="source-over";
+  c.clearRect(0,0,WIDTH,HEIGHT);
+  c.fillStyle="#030c15f9";c.fillRect(0,0,WIDTH,HEIGHT);
+  c.globalCompositeOperation="destination-out";
+  const range=SCAN_REACH+28;
+  const reveal=(from,to,reach,steps,stops)=>{
+    const gradient=c.createRadialGradient(x,y,0,x,y,reach);
+    for(const [at,value] of stops) gradient.addColorStop(at,"rgba(0,0,0,"+value+")");
+    c.fillStyle=gradient;
+    c.beginPath();c.moveTo(x,y);
+    for(let i=0;i<=steps;i++){
+      const angle=from+(to-from)*i/steps;
+      const distance=Math.min(reach,map.rayDistance(g.ship,angle,reach)+5);
+      c.lineTo(x+Math.cos(angle)*distance,y+Math.sin(angle)*distance);
+    }
+    c.closePath();c.fill();
+  };
+  reveal(0,2*Math.PI,65,30,[[0,1],[.48,.94],[1,0]]);
+  reveal(light-g.halfBeam,light+g.halfBeam,range,45,[[0,1],[.72,.97],[.84,.75],[1,0]]);
+  c.globalCompositeOperation="source-over";
+  ctx.drawImage(fog,0,0);
+}
+
+function drawScene(g){
+  ctx.drawImage(terrain,0,0);
+  const phase=g.phase==="paused"?g.previousPhase:g.phase;
+  const observe=phase==="observe";
+  if(observe){
+    ctx.strokeStyle="#8bd9be";ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(g.chart.start.x,g.chart.start.y,39,0,2*Math.PI);ctx.stroke();
+    label(ctx,"起点",g.chart.start.x,g.chart.start.y+54);
+  }else{
+    drawFog(g);
+  }
+  for(const target of observe?g.objects:g.visible){
+    drawObject(ctx,target,g,target===g.target&&!observe,observe);
+  }
+  for(const effect of g.effects){
+    const age=g.time-effect.time;
+    ctx.strokeStyle=effect.type==="hit"?"#ffa09d":"#87f2cf";
+    ctx.globalAlpha=clamp(1-age/.7,0,1);
+    ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(effect.x,effect.y,24+age*37,0,2*Math.PI);ctx.stroke();
+    ctx.globalAlpha=1;
+  }
+  drawSub(ctx,g.ship,g.time<g.protectedUntil);
+}
+
+function resize(){
+  const scale=Math.min(devicePixelRatio||1,2);
+  canvas.width=WIDTH*scale;canvas.height=HEIGHT*scale;
+  ctx.setTransform(scale,0,0,scale,0,0);
+  if(game) drawScene(game);
+}
+
+function toast(message,seconds=2.4){
+  $("#toast").textContent=message;
+  $("#toast").hidden=false;
+  toastUntil=(game?.time||0)+seconds;
+}
+
+function syncHUD(){
+  if(!game)return;
+  const {phase,target,time}=game;
+  $("#phaseLabel").textContent={observe:"路线观察",sailing:"黑暗航行",paused:"已暂停",done:"航行结束"}[phase];
+  const safety=$("#safety");
+  safety.textContent="●".repeat(game.hp)+"○".repeat(Math.max(0,SAFETY-game.hp));
+  safety.setAttribute("aria-label","安全值 "+game.hp+" 格");
+  $("#gameTime").textContent=fmt(time);
+  $("#correctCount").textContent=game.stats.correct;
+  $("#observeStrip").hidden=phase!=="observe";
+  if(phase==="observe"){
+    $("#observeCount").textContent="观察 "+Math.max(0,OBSERVE_SECONDS-game.observeElapsed).toFixed(1)+" 秒";
+    $("#observeProgress").style.width=100*game.observeElapsed/OBSERVE_SECONDS+"%";
+  }
+  $("#targetName").textContent=target?TYPES[target.type].name:"寻找航线";
+  $("#targetRule").textContent=target?targetStatus(game,target):"用右摇杆扫描前方";
+}
+
+function targetStatus(g,o){
+  const type=TYPES[o.type];
+  if(o.type==="chest")return type.button+" 开宝箱";
+  if(o.missed)return type.endsRunOnTimeout?"未及时解除":"已扣一格 · "+type.button;
+  const left=Math.max(0,o.deadline-g.time).toFixed(1);
+  const button=o.first!==null?"再按 "+type.doubleTap+" · 1/2":type.button;
+  return button+" · "+left+" 秒";
+}
+
+function showModal(html){
+  $("#modal").innerHTML=html;
+  $("#modalShell").hidden=false;
+}
+function hideModal(){$("#modalShell").hidden=true}
+
+function renderModes(){
+  document.querySelectorAll("[data-mode]").forEach(button=>{
+    const active=button.dataset.mode===mode;
+    button.classList.toggle("on",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+}
+
+function selectMode(id){
+  mode=id;
+  renderModes();
+}
+function showModes(){
+  game=null;
+  changeScreen("modes");
+  $("#stage").hidden=true;
+  $("#restartChip").disabled=true;
+  $("#pauseChip").disabled=true;
+  $("#toast").hidden=true;
+  showModal(`<h2 id="modalTitle">选择训练模式</h2>
+    <div class="actions mode-actions">${MODE_IDS.map(id=>`<button data-mode="${id}"><strong>${MODES[id].name}</strong><small>${MODES[id].reefDamage?"碰礁扣一格":"碰礁不扣安全值"}</small><small>${MODES[id].count.join("–")} 个限时目标</small></button>`).join("")}</div>
+    <p>观察地图 ${OBSERVE_SECONDS} 秒。炸弹、水雷超时即失败，鲨鱼、鱼群超时扣一格安全值。</p>
+    <p>照到金币后，3 秒内双击 LA 增加一格安全值。</p>
+    <p class="rkey">左摇杆选模式 · RB 出发</p>
+    <div class="actions"><button id="startRun" class="primary">开始观察</button></div>`);
+  renderModes();
+  document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=()=>selectMode(button.dataset.mode));
+  $("#startRun").onclick=()=>startRun();
+}
+
+function startRun(){
+  const seed=crypto.getRandomValues(new Uint32Array(1))[0];
+  const next=new Voyage(mode,seed);
+  game=next;
+  changeScreen("play");
+  hideModal();
+  $("#toast").hidden=true;toastUntil=0;
+  $("#stage").hidden=false;
+  $("#restartChip").disabled=false;
+  $("#pauseChip").disabled=false;
+  $("#modeTitle").textContent=game.cfg.name+"模式";
+  drawTerrain(game);
+  syncHUD();drawScene(game);
+  lastFrame=performance.now();
+}
+
+function pauseGame(){
+  if(screen!=="play")return;
+  game.previousPhase=game.phase;
+  game.phase="paused";
+  game.resetControls();
+  changeScreen("paused");
+  showModal(`<h2 id="modalTitle">已暂停</h2><p>RB 继续 · LA 返回模式</p>
+    <div class="actions"><button id="back" type="button">返回模式</button><button class="primary" id="resume">继续</button></div>`);
+  $("#back").onclick=showModes;
+  $("#resume").onclick=resumeGame;
+  syncHUD();
+}
+function resumeGame(){
+  if(screen!=="paused")return;
+  game.phase=game.previousPhase;
+  game.resetControls();
+  changeScreen("play");
+  hideModal();syncHUD();lastFrame=performance.now();
+}
+function showResult(g){
+  changeScreen("result");
+  $("#pauseChip").disabled=true;
+  const r=g.result;
+  try{
+    const previous=JSON.parse(localStorage.getItem("deepSeaPad.runs.v2")||"{}");
+    const runs=Array.isArray(previous[g.mode])?previous[g.mode]:[];
+    previous[g.mode]=[...runs,r].slice(-50);
+    localStorage.setItem("deepSeaPad.runs.v2",JSON.stringify(previous));
+  }catch{}
+  showModal(`<h2 id="modalTitle">${r.success?"宝箱打开了！":r.failureReason}</h2>
+    <div class="metrics">
+      <div class="metric"><strong>${r.correct}</strong><span>正确处理</span></div>
+      <div class="metric"><strong>${r.errors}</strong><span>误操作</span></div>
+      <div class="metric"><strong>${r.missed}</strong><span>超时</span></div>
+      <div class="metric"><strong>${r.average===null?"—":r.average.toFixed(2)+" 秒"}</strong><span>平均反应</span></div>
+    </div>
+    <p>得分 ${r.score} · 航行 ${fmt(r.time)} · 剩余安全值 ${r.hp} 格</p>
+    <p>金币 ${r.coins}/${COINS_PER_RUN} · 额外安全值加分 +${r.safetyBonus}</p>
+    <p class="rkey">LA 返回模式 · RB 再玩一局</p>
+    <div class="actions"><button id="back">返回模式</button><button class="primary" id="again">再玩一局</button></div>`);
+  $("#back").onclick=showModes;
+  $("#again").onclick=()=>startRun();
+}
+
+
+const PAD_DEFAULTS={standard:[4,5],compact:[0,1],axes:[0,1,2,3]};
+const DZ=.2;
+const bindings=new Map();
+try{
+  for(const [id,pair] of JSON.parse(localStorage.getItem("deepSeaPad.v2")||"[]")){
+    if(Array.isArray(pair)&&pair.length===2&&pair[0]!==pair[1]&&pair.every(n=>Number.isInteger(n)&&n>=0)) bindings.set(id,pair);
+  }
+}catch{}
+let padKey=null, padReady=false, calibration=null;
+let menuReady=false, menuBefore=IDLE_CONTROLS, menuDirection=0;
+const keys=new Set();
+
+function changeScreen(next){
+  screen=next;
+  menuReady=false;
+  menuBefore=IDLE_CONTROLS;
+  menuDirection=0;
+}
+
+function vector(x,y){
+  const length=Math.hypot(x,y);
+  return length>1?{x:x/length,y:y/length}:{x,y};
+}
+function getPad(){
+  try{return Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected)||null}
+  catch{return null}
+}
+function padMapping(pad){
+  return bindings.get(pad.id)||(pad.mapping==="standard"||pad.buttons.length>=6?PAD_DEFAULTS.standard:PAD_DEFAULTS.compact);
+}
+function buttonDown(pad,index){
+  const button=pad.buttons[index];
+  return !!button&&(button.pressed||button.value>.5);
+}
+function downButtons(pad){
+  return pad.buttons.map((_,index)=>index).filter(index=>buttonDown(pad,index));
+}
+function padControls(pad){
+  const [LA,RB]=padMapping(pad);
+  const axes=PAD_DEFAULTS.axes.map(index=>Math.abs(pad.axes[index])>=DZ?pad.axes[index]:0);
+  return {move:vector(axes[0],axes[1]),light:vector(axes[2],axes[3]),left:buttonDown(pad,LA),right:buttonDown(pad,RB)};
+}
+function menus(controls){
+  const direction=Math.abs(controls.move.x)>.55?Math.sign(controls.move.x):0;
+  if(!menuReady){
+    menuReady=!controls.left&&!controls.right&&direction===0;
+    return;
+  }
+  const la=controls.left&&!menuBefore.left,rb=controls.right&&!menuBefore.right;
+  menuBefore=controls;
+  if(screen==="modes"){
+    if(direction&&!menuDirection){
+      selectMode(MODE_IDS[(MODE_IDS.indexOf(mode)+direction+MODE_IDS.length)%MODE_IDS.length]);
+    }
+    menuDirection=direction;
+    if(rb){sound.unlock();startRun()}
+  }else if(screen==="paused"){
+    if(rb){sound.unlock();resumeGame()}
+    else if(la)showModes();
+  }else if(screen==="result"){
+    if(rb){sound.unlock();startRun()}
+    else if(la)showModes();
+  }
+}
+
+function showPadPanel(pad){
+  const panel=$("#padPanel");
+  if(panel.hidden)return;
+  if(!pad){
+    $("#padStatus").textContent="未检测到手柄。连接后按一下按键。";
+    $("#padValues").textContent="";
+    $("#calibrate").disabled=true;
+    return;
+  }
+  const [la,rb]=padMapping(pad), controls=padControls(pad);
+  $("#padStatus").textContent=(pad.id||"手柄")+" · LA B"+la+" · RB B"+rb;
+  $("#padValues").textContent=calibration
+    ?(calibration.first===null?"松开按键后按 LA":"松开 LA 后按 RB")
+    : "左摇杆 "+controls.move.x.toFixed(2)+", "+controls.move.y.toFixed(2)+
+      " · 右摇杆 "+controls.light.x.toFixed(2)+", "+controls.light.y.toFixed(2)+
+      " · 当前按下 "+(downButtons(pad).map(n=>"B"+n).join("、")||"—");
+  $("#calibrate").disabled=calibration!==null;
+}
+function calibrate(pad){
+  if(!calibration||!pad)return;
+  const pressed=downButtons(pad);
+  if(!pressed.length){calibration.ready=true;return}
+  if(!calibration.ready||pressed.length!==1)return;
+  calibration.ready=false;
+  if(calibration.first===null){calibration.first=pressed[0];return}
+  if(pressed[0]===calibration.first)return;
+  bindings.set(pad.id,[calibration.first,pressed[0]]);
+  try{localStorage.setItem("deepSeaPad.v2",JSON.stringify([...bindings]))}catch{}
+  calibration=null;
+  padReady=false;
+  menuReady=false;
+}
+const PLAY_KEYS=new Set(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD","KeyQ","Slash","NumpadDivide"]);
+function updateInputs(gp){
+  const key=gp?gp.index+":"+gp.id:null;
+  if(key!==padKey){
+    if(padKey!==null)pauseGame();
+    padKey=key;
+    padReady=false;
+    calibration=null;
+    game?.resetControls();
+  }
+  calibrate(gp);
+  const pad=gp&&!calibration?padControls(gp):IDLE_CONTROLS;
+  if(!pad.left&&!pad.right&&!Math.hypot(pad.move.x,pad.move.y))padReady=true;
+  const active=padReady?pad:IDLE_CONTROLS;
+  const axis=(negative,positive)=>Number(keys.has(positive))-Number(keys.has(negative));
+  return {
+    move:vector(active.move.x+axis("ArrowLeft","ArrowRight"),active.move.y+axis("ArrowUp","ArrowDown")),
+    light:vector(active.light.x+axis("KeyA","KeyD"),active.light.y+axis("KeyW","KeyS")),
+    left:active.left||keys.has("KeyQ"),right:active.right||keys.has("Slash")||keys.has("NumpadDivide")
+  };
+}
+
+function frame(now){
+  const dt=clamp((now-lastFrame)/1000,0,.05);
+  lastFrame=now;
+  const gp=getPad(), controls=updateInputs(gp);
+  showPadPanel(gp);
+  if(screen==="play"){
+    if(controls.left||controls.right)sound.unlock();
+    game.update(dt,controls);
+    if(game.time>=toastUntil)$("#toast").hidden=true;
+    syncHUD();drawScene(game);
+  }else if(!calibration){
+    menus(controls);
+  }
+  requestAnimationFrame(frame);
+}
+
+$("#pauseChip").onclick=pauseGame;
+$("#restartChip").onclick=()=>{sound.unlock();startRun()};
+$("#soundButton").onclick=()=>{
+  store.prefs.muted=!store.prefs.muted;
+  applySoundPreference();
+  try{localStorage.setItem("deepSeaPad.muted",String(store.prefs.muted))}catch{}
+  if(!store.prefs.muted)sound.unlock();
+};
+function applySoundPreference(){
+  $("#soundButton").textContent=store.prefs.muted?"声音关":"声音开";
+  $("#soundButton").setAttribute("aria-pressed",String(!store.prefs.muted));
+}
+$("#padChip").onclick=()=>{
+  const panel=$("#padPanel");
+  panel.hidden=!panel.hidden;
+  $("#padChip").setAttribute("aria-expanded",String(!panel.hidden));
+  if(panel.hidden){
+    calibration=null;
+    padReady=false;
+    menuReady=false;
+  }
+  showPadPanel(getPad());
+};
+$("#calibrate").onclick=()=>{
+  if(!getPad())return;
+  pauseGame();
+  calibration={first:null,ready:false};
+  padReady=false;
+  showPadPanel(getPad());
+};
+
+window.addEventListener("keydown",event=>{
+  if(event.target instanceof HTMLButtonElement&&event.code==="Enter")return;
+  if(event.code==="Escape"&&!event.repeat){
+    if(screen==="play")pauseGame();
+    else if(screen==="paused")resumeGame();
+    return;
+  }
+  if(!PLAY_KEYS.has(event.code))return;
+  event.preventDefault();
+  keys.add(event.code);
+  if(!event.repeat)sound.unlock();
+});
+window.addEventListener("keyup",event=>keys.delete(event.code));
+window.addEventListener("blur",()=>{keys.clear();pauseGame()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();pauseGame()}});
+window.addEventListener("resize",resize);
+document.addEventListener("click",()=>sound.unlock(),{once:true});
+try{store.prefs.muted=localStorage.getItem("deepSeaPad.muted")==="true"}catch{}
+applySoundPreference();
+resize();showModes();requestAnimationFrame(frame);
+
+
+function testVoyage(mode,seed,branch,hooks){
+  const run=new Voyage(mode,seed,hooks);
+  const route=run.chart.routes[branch];
+  const step=.025;
+  const tick=(input={})=>run.update(step,{...IDLE_CONTROLS,...input});
+  run.update(OBSERVE_SECONDS);
+  tick();
+  let waypoint=1, focus=null;
+  for(let i=0;i<2200&&run.phase==="sailing";i++){
+    if(waypoint<route.length-1&&dist(run.ship,route[waypoint])<4)waypoint++;
+    const destination=route[waypoint];
+    if(!focus||focus.resolved||!inRange(run,focus)){
+      const active=run.visible.filter(o=>!o.resolved&&o.type!=="chest");
+      const blocking=run.objects.find(o=>!o.resolved&&o.type!=="chest"&&dist(run.ship,o)<83&&
+        Math.abs(angleDiff(direction(run.ship,o),direction(run.ship,destination)))<.8&&run.chart.map.clear(run.ship,o));
+      focus=active.sort((a,b)=>a.deadline-b.deadline)[0]||blocking||null;
+    }
+    if(!focus&&run.visible.includes(run.treasure)&&run.objects.some(o=>o.guardsTreasure&&o.resolved)){
+      focus=run.treasure;
+    }
+    const heading=direction(run.ship,destination);
+    const aim=focus?direction(run.ship,focus):heading;
+    const light={x:Math.cos(aim),y:Math.sin(aim)};
+    if(focus){
+      if(run.target!==focus){tick({light});continue}
+      const {action}=TYPES[focus.type];
+      const press={light,left:action!=="right",right:action!=="left"};
+      tick(press);tick({light});
+      if(TYPES[focus.type].doubleTap){tick(press);tick({light})}
+      for(let j=0;j<13;j++)tick({light});
+      focus=null;
+      continue;
+    }
+    tick({light,move:{x:Math.cos(heading),y:Math.sin(heading)}});
+  }
+  return run;
+}
+
+function reachableWater(chart,closedEntrances,atGoal){
+  const step=8,cols=Math.floor((WIDTH-2*SHIP_RADIUS)/step)+1,rows=Math.floor((HEIGHT-2*SHIP_RADIUS)/step)+1;
+  const visited=new Uint8Array(cols*rows),queue=[];
+  const startCol=Math.round((chart.start.x-SHIP_RADIUS)/step);
+  const startRow=Math.round((chart.start.y-SHIP_RADIUS)/step);
+  const enter=(col,row)=>{
+    if(col<0||row<0||col>=cols||row>=rows)return;
+    const index=row*cols+col;
+    if(visited[index])return;
+    visited[index]=1;
+    const point={x:SHIP_RADIUS+col*step,y:SHIP_RADIUS+row*step};
+    if(!chart.map.can(point,SHIP_RADIUS))return;
+    if(closedEntrances.some(o=>dist(point,o.home)<SHIP_RADIUS+o.r))return;
+    queue.push(index);
+  };
+  enter(startCol,startRow);
+  for(let i=0;i<queue.length;i++){
+    const row=Math.floor(queue[i]/cols),col=queue[i]%cols;
+    const point={x:SHIP_RADIUS+col*step,y:SHIP_RADIUS+row*step};
+    if(atGoal(point))return true;
+    enter(col+1,row);enter(col-1,row);enter(col,row+1);enter(col,row-1);
+  }
+  return false;
+}
+
+function reachTreasure(chart,closedEntrances){
+  return reachableWater(chart,closedEntrances,point=>
+    dist(point,chart.chest)<CHEST_REACH&&chart.map.clear(point,chart.chest));
+}
+
+function runChecks(samples=48){
+  const rows=[];
+  const check=(name,test)=>{
+    try{rows.push({name,pass:test()===true})}
+    catch(error){rows.push({name,pass:false,detail:error.message})}
+  };
+  for(const mode of MODE_IDS){
+    check(MODES[mode].name+" · "+samples+" 局通航与目标分布",()=>{
+      const seen=new Set();
+      const cfg=MODES[mode];
+      for(let i=0;i<samples;i++){
+        const chart=generateMap(mode,Math.imul(1884+i,0x9e3779b9));
+        if(chart.routes.length<1||chart.routes.length>2||chart.entrances.length!==chart.routes.length||
+           chart.deadEnds.length<3)return false;
+        for(const route of chart.routes){
+          const line=travelLine(route);
+          if(!line.edges.every(edge=>chart.map.clear(edge.a,edge.b,SHIP_RADIUS+7))||
+             !chart.map.clear(route.at(-2),chart.chest))return false;
+        }
+        if(chart.count<cfg.count[0]||chart.count>cfg.count[1]||
+           chart.targets.length!==chart.count+COINS_PER_RUN||
+           chart.targets.filter(o=>o.type==="coin"&&!o.guardsTreasure).length!==COINS_PER_RUN||
+           new Set(chart.targets.map(o=>o.type)).size!==5||
+           !chart.targets.some(o=>o.type==="shark"&&Math.hypot(o.patrol.x,o.patrol.y)>0)||
+           !chart.targets.some(o=>o.type==="fish"&&Math.hypot(o.patrol.x,o.patrol.y)>0))return false;
+        seen.add(JSON.stringify(chart.reefs));
+      }
+      return seen.size===samples;
+    });
+  }
+  const create=()=>new Voyage("standard",812,{notify(){},sound(){},onEnd(){}});
+  const sail=g=>{g.update(OBSERVE_SECONDS);g.update(.01)};
+  check("鱼群在观察阶段游动，进入航行时位置连续",()=>{
+    const g=create(),start={...g.ship};
+    const fish=g.objects.find(o=>o.type==="fish");
+    const initial={...fish};
+    g.update(OBSERVE_SECONDS-.02,{...IDLE_CONTROLS,move:{x:1,y:0},right:true});
+    if(g.phase!=="observe"||dist(start,g.ship)!==0||g.time!==0||
+       dist(initial,fish)<.1||g.objects.some(o=>o.deadline!=null))return false;
+    const beforeLaunch={...fish};
+    g.update(.02);
+    if(g.phase!=="sailing"||g.time!==0||g.controlsReady||dist(beforeLaunch,fish)>.4)return false;
+    g.update(.01);
+    return dist(beforeLaunch,fish)<.6;
+  });
+  check("移动目标自行游入光束并只触发一次",()=>{
+    const g=create();
+    g.chart.map=new SeaMap([]);
+    g.ship={x:200,y:250,light:0,heading:0};
+    const fish=g.objects.find(o=>o.type==="fish");
+    Object.assign(fish,{x:351,y:250,home:{x:351,y:250},patrol:{x:25,y:0},offset:-OBSERVE_SECONDS,pace:1});
+    g.objects=[fish];
+    sail(g);
+    if(fish.deadline!==null)return false;
+    for(let i=0;i<120&&fish.deadline===null;i++)g.update(.05);
+    if(fish.deadline===null||dist(g.ship,{x:200,y:250})!==0)return false;
+    const deadline=fish.deadline;
+    g.ship.light=Math.PI;g.update(deadline-g.time+.1);g.update(.5);
+    g.ship.light=0;g.update(.01);
+    return fish.deadline===deadline&&fish.missed&&g.stats.missed===1;
+  });
+  check("礁石遮挡扫描与通行",()=>{
+    const map=new SeaMap([{radius:12,points:[{x:245,y:200},{x:245,y:300}]}]);
+    const g=create();g.chart.map=map;g.ship={x:200,y:250,light:0};
+    return !illuminated(g,{type:"fish",x:275,y:250})&&
+      !map.can({x:225,y:250},SHIP_RADIUS)&&illuminated(g,{type:"fish",x:224,y:250});
+  });
+  check("暂停冻结计时和巡游",()=>{
+    const g=create();sail(g);
+    const shark=g.objects.find(o=>o.type==="shark");
+    const time=g.time,position={...shark};
+    g.phase="paused";g.update(10);
+    return time===g.time&&dist(position,shark)===0;
+  });
+  check("水雷双击、长按和组合键判定",()=>{
+    const g=create();g.chart.map=new SeaMap([]);
+    const mine=g.objects.find(o=>o.type==="mine");
+    const fish=g.objects.find(o=>o.type==="fish");
+    g.ship={x:200,y:250,light:0,heading:0};
+    Object.assign(mine,{x:265,y:250,home:{x:265,y:250},patrol:{x:0,y:0}});
+    g.objects=[mine,fish];mine.id=0;fish.id=1;
+    fish.home={x:400,y:250};fish.patrol={x:0,y:0};
+    sail(g);
+    g.update(.02,{...IDLE_CONTROLS,right:true});
+    for(let i=0;i<10;i++)g.update(.04,{...IDLE_CONTROLS,right:true});
+    if(mine.first===null||mine.resolved)return false;
+    g.update(.01);
+    g.update(.01,{...IDLE_CONTROLS,right:true});
+    g.update(.31);
+    if(!mine.resolved)return false;
+    g.ship.x=325;g.update(.01);
+    g.update(.02,{...IDLE_CONTROLS,left:true});
+    g.update(.12,{...IDLE_CONTROLS,left:true,right:true});
+    return fish.resolved&&g.stats.correct===2&&g.stats.errors===0;
+  });
+  const silent={notify(){},sound(){},onEnd(){}};
+  check("宝箱入口均被目标挡住时无法绕行，任一入口打开后可达",()=>MODE_IDS.every(mode=>
+    [876531,1740190,2097251].every(seed=>{
+      const chart=generateMap(mode,seed);
+      const guards=chart.targets.filter(o=>o.guardsTreasure);
+      if(guards.length!==chart.routes.length)return false;
+      for(const phase of [-1,0,1]){
+        const occupied=guards.map(guard=>({...guard,home:patrolPoint(guard,phase)}));
+        if(reachTreasure(chart,occupied))return false;
+      }
+      return guards.every(guard=>reachTreasure(chart,guards.filter(other=>other!==guard)));
+
+    })));
+  check("撞到入口目标后仍须正确处理",()=>{
+    const g=new Voyage("easy",876531,silent);
+    const guard=g.objects.find(o=>o.guardsTreasure);
+    g.phase="sailing";
+    g.chart.map=new SeaMap([]);
+    g.ship={x:guard.x-65,y:guard.y,light:0};
+    g.target=guard;
+    guard.noticedAt=0;
+    guard.deadline=6;
+    g.damage(guard.type,guard);
+    if(guard.resolved||g.hp!==SAFETY-1)return false;
+    const action=TYPES[guard.type].action;
+    g.action(action,.1,guard.id);
+    if(guard.type==="mine")g.action(action,.3,guard.id);
+    return guard.resolved;
+  });
+  check("轻松碰礁不扣安全值，标准和挑战扣一格",()=>MODE_IDS.every(mode=>{
+    const g=new Voyage(mode,876531,silent);
+    g.chart.map=new SeaMap([{radius:12,points:[{x:245,y:200},{x:245,y:300}]}]);
+    g.objects=[];
+    g.ship={x:214,y:250,light:0,heading:0};
+    sail(g);
+    g.moveAxis("x",4);
+    const damage=mode==="easy"?0:1;
+    return g.ship.x===214&&g.hp===SAFETY-damage&&g.stats.collisions===damage;
+  }));
+  check("炸弹和水雷超时立即结束，水雷单击不足以解除",()=>["bomb","mine"].every(kind=>{
+    const g=create(),o=g.objects.find(target=>target.type===kind);
+    sail(g);
+    g.ship={x:120,y:250,light:0,heading:0};
+    g.chart.map=new SeaMap([]);
+    Object.assign(o,{home:{x:200,y:250},x:200,y:250,patrol:{x:0,y:0},noticedAt:null,deadline:null});
+    g.objects=[o];o.id=0;
+    g.update(.01);
+    if(o.deadline===null)return false;
+    if(kind==="mine"){
+      g.update(o.deadline-g.time-.2);
+      g.update(.01,{...IDLE_CONTROLS,right:true});
+      g.update(.21);
+    }else{
+      g.update(o.deadline-g.time+.01);
+    }
+    return g.phase==="done"&&g.result?.success===false&&g.hp===SAFETY&&
+      g.stats.missed===1&&g.result.failureReason===TYPES[kind].name+"未及时解除";
+  }));
+  check("鲨鱼和鱼群超时各扣一格，继续计时也只扣一次",()=>{
+    const g=create();
+    g.chart.map=new SeaMap([]);
+    g.ship={x:100,y:250,light:0,heading:0};
+    g.objects=["shark","fish"].map(kind=>g.objects.find(target=>target.type===kind));
+    g.objects.forEach((o,i)=>Object.assign(o,{
+      guardsTreasure:true,
+      home:{x:200,y:235+30*i},patrol:{x:0,y:0},x:200,y:235+30*i
+    }));
+    sail(g);
+    g.protectedUntil=Infinity;
+    g.update(Math.max(...g.objects.map(o=>o.deadline))-g.time+.01);
+    g.update(1);
+    return g.phase==="sailing"&&g.hp===1&&g.stats.missed===2&&g.objects.every(o=>!o.resolved);
+  });
+  check("金币双击 LA，每枚增加一格安全值和超额加分",()=>{
+    const g=create();
+    const coins=g.objects.filter(o=>o.type==="coin");
+    g.objects=coins;
+    g.chart.map=new SeaMap([]);
+    g.ship={x:120,y:250,light:0,heading:0};
+    coins.forEach((coin,index)=>Object.assign(coin,{id:index,x:200+260*index,y:250}));
+    sail(g);
+    const [first,second]=coins;
+    const tap={...IDLE_CONTROLS,left:true};
+    if(g.target!==first||first.deadline-first.noticedAt!==3)return false;
+    g.update(.02,tap);
+    for(let i=0;i<8;i++)g.update(.05,tap);
+    if(first.resolved||g.hp!==SAFETY||first.first===null)return false;
+    g.update(.02);
+    g.update(.02,tap);
+    g.update(.31);
+    if(!first.resolved||g.hp!==SAFETY+1)return false;
+    g.ship.x=380;
+    g.update(.01);
+    if(g.target!==second)return false;
+    g.update(second.deadline-g.time-.45);
+    g.update(.01,tap);
+    g.update(.30);
+    g.update(.02,tap);
+    g.update(.31);
+    if(!second.resolved||g.hp!==SAFETY+2||g.stats.coins!==2)return false;
+    g.finish(true);
+    return g.result.coins===2&&g.result.safetyBonus===2*BONUS_PER_SAFETY;
+  });
+  check("金币过期消失，不能补领，也不扣安全值",()=>{
+    const g=create(),coin=g.objects.find(o=>o.type==="coin");
+    g.chart.map=new SeaMap([]);
+    g.ship={x:120,y:250,light:0,heading:0};
+    g.objects=[Object.assign(coin,{id:0,x:200,y:250})];
+    sail(g);
+    const tap={...IDLE_CONTROLS,left:true};
+    g.update(.02,tap);
+    g.update(.32);
+    g.update(coin.deadline-g.time+.01);
+    g.update(.02,tap);
+    g.update(.32);
+    return coin.resolved&&coin.missed&&g.hp===SAFETY&&g.stats.coins===0&&g.stats.missed===0;
+  });
+  check("鲨鱼亮起即计时并靠近，鱼群照亮时才可处理",()=>{
+    const g=create();
+    g.chart.map=new SeaMap([]);
+    g.ship={x:120,y:250,light:Math.PI,heading:0};
+    g.objects=["shark","fish"].map((kind,i)=>{
+      const target=g.objects.find(o=>o.type===kind);
+      const home={x:200,y:226+48*i};
+      return Object.assign(target,home,{id:i,home,patrol:{x:12,y:0},offset:0,pace:.75});
+    });
+    const [shark,fish]=g.objects;
+    sail(g);
+    g.update(.3);
+    if(dist(shark,shark.home)!==0||dist(fish,fish.home)===0||
+       shark.deadline!==null||fish.deadline!==null)return false;
+    const distanceBefore=dist(shark,g.ship);
+    g.ship.light=direction(g.ship,fish);
+    g.update(.01);
+    if(g.target!==fish||shark.noticedAt!==g.time||fish.deadline===null||
+       dist(shark,g.ship)>=distanceBefore)return false;
+    const distanceAfter=dist(shark,g.ship);
+    g.update(.1);
+    if(dist(shark,g.ship)>=distanceAfter)return false;
+    g.ship.light=Math.PI;
+    g.update(.01,{...IDLE_CONTROLS,left:true,right:true});
+    if(fish.resolved)return false;
+    g.update(.01);
+    g.ship.light=direction(g.ship,fish);
+    g.update(.01,{...IDLE_CONTROLS,left:true,right:true});
+    if(!fish.resolved)return false;
+    const resolvedPosition={...fish};
+    const deadline=shark.deadline;
+    g.ship.light=Math.PI;
+    g.update(deadline-g.time+.50);
+    return shark.missed&&shark.deadline===deadline&&dist(shark,shark.home)<=12+1e-8&&
+      dist(fish,resolvedPosition)===0;
+  });
+  check("死路末端可驶入，布局包含单路线和双路线",()=>MODE_IDS.every(mode=>{
+    const routeCounts=new Set();
+    for(let i=0;i<10;i++){
+      const chart=generateMap(mode,Math.imul(i+871,0x9e3779b9));
+      routeCounts.add(chart.routes.length);
+      if(!chart.deadEnds.every(end=>reachableWater(chart,[],p=>dist(p,end)<15)))return false;
+    }
+    return routeCounts.size===2;
+  }));
+  check("三种模式的通关路线均可驶达宝箱并开箱",()=>MODE_IDS.every(mode=>
+    [876531,1740190,2097251].every(seed=>
+      generateMap(mode,seed).routes.every((_,branch)=>{
+        const voyage=testVoyage(mode,seed,branch,silent);
+        return voyage.result?.success&&voyage.stats.collisions===0&&voyage.stats.missed===0;
+      }))));
+
+
+  return {passed:rows.filter(row=>row.pass).length,total:rows.length,rows};
+}
+
+window.DeepSeaGame={runChecks};
+window.__demoChecks=runChecks;
+if(new URLSearchParams(location.search).get("selftest")==="1"){
+  const results=runChecks();
+  const report=document.createElement("section");
+  report.className="selftest";
+  const title=document.createElement("h2");
+  title.textContent="自检 "+results.passed+"/"+results.total+" 通过";
+  report.append(title);
+  for(const row of results.rows){
+    const text=document.createElement("p");
+    text.textContent=(row.pass?"通过 · ":"未通过 · ")+row.name+(row.detail?" · "+row.detail:"");
+    report.append(text);
+  }
+  const close=document.createElement("button");
+  close.className="tool";close.textContent="关闭自检";
+  close.onclick=()=>report.remove();
+  report.append(close);document.body.append(report);
+}
+
+</script>
+</body>
+</html>

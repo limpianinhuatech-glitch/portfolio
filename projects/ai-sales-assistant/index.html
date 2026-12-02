@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 外贸客户开发助手的脱敏演示，展示车库门行业的线索筛选、官网调研与英文邮件起草。">
+  <title>AI 外贸客户开发助手 · 作品集</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1a1a1a;
+      --muted: #585f59;
+      --line: #d7ded8;
+      --accent: #22513d;
+      --paper: #fafafa;
+      font: 16px/1.75 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(90%, 1080px); margin: auto; padding: 36px 0 64px; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    header { margin: clamp(30px, 6vw, 60px) 0 32px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 500; line-height: 1.2; }
+    h2 { font-size: 1.35rem; }
+    header p { max-width: 62ch; margin-top: 16px; color: var(--muted); }
+    .notice { padding: 12px 16px; background: #eef4ef; color: #294634; border-left: 3px solid var(--accent); }
+    .workspace { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; margin-top: 18px; }
+    .panel { min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: clamp(16px, 3vw, 27px); }
+    .panel h2 { margin-bottom: 12px; }
+    label { display: block; }
+    select {
+      width: 100%; border: 1px solid #aeb9b0; border-radius: 4px; margin: 6px 0 10px; padding: 8px 10px;
+      background: #fff; color: var(--ink); font: inherit;
+    }
+    .muted, dt { color: var(--muted); font-size: .875rem; }
+    .research { margin-top: 18px; }
+    dl { margin: 4px 0 0; }
+    .research dl div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    .mail-meta { margin-bottom: 14px; }
+    .mail { border-top: 1px solid var(--line); padding-top: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .history { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 20px; }
+    .history p { margin-top: 8px; color: var(--muted); }
+    @media (max-width: 700px) { .workspace { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../index.html#projects">← 返回作品集</a>
+    <header>
+      <h1>AI 外贸客户开发助手</h1>
+      <p>2026 年 10 月完成。项目聚焦车库门行业，帮助外贸团队减少反复查找客户官网和邮箱的工作。原型按地区搜集供应商与经销商线索、归并重复公司，再结合官网产品和服务信息起草英文开发邮件。</p>
+    </header>
+    <p class="notice">静态演示使用虚构公司、示例域名和预写邮件。选择地区和公司即可查看，无需登录。</p>
+    <noscript><p>请启用 JavaScript 以切换演示地区与客户。</p></noscript>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="research-title">
+        <h2 id="research-title">线索与官网调研</h2>
+        <label for="region">地区</label>
+        <select id="region">
+          <option value="north-america">北美</option>
+          <option value="europe">欧洲</option>
+        </select>
+        <p class="muted" id="match-summary" role="status"></p>
+        <label for="company">示例公司</label>
+        <select id="company"></select>
+        <div class="research">
+          <h3 id="company-name"></h3>
+          <dl>
+            <div><dt>公司类型与地区</dt><dd id="company-type"></dd></div>
+            <div><dt>示例官网</dt><dd id="website"></dd></div>
+            <div><dt>官网业务摘要</dt><dd id="evidence"></dd></div>
+            <div><dt>邮件切入点</dt><dd id="angle"></dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="draft-title">
+        <h2 id="draft-title">英文开发邮件预览</h2>
+        <div id="draft" aria-live="polite" aria-atomic="true">
+          <dl class="mail-meta">
+            <div><dt>示例收件地址</dt><dd id="recipient"></dd></div>
+            <div><dt>主题</dt><dd id="subject" lang="en"></dd></div>
+          </dl>
+          <p id="message" class="mail" lang="en"></p>
+        </div>
+      </section>
+    </div>
+    <section class="history" aria-labelledby="history-title">
+      <h2 id="history-title">原型验证</h2>
+      <p>原型于 2026 年 10 月完成 Gmail 自动发送验证。原 Gmail 授权现已过期，作品集仅提供静态邮件预览。</p>
+    </section>
+  </main>
+  <script>
+    const companies = [
+      {
+        id: 'northshore', region: 'north-america', name: 'Northshore Door Supply',
+        type: '住宅车库门经销商 · 加拿大', domain: 'northshore-doors.example', matched: 2,
+        evidence: '示例官网同时设有保温分段门产品页和经销商服务页，两条线索归并到同一家。',
+        angle: '围绕经销商常备门型，询问是否需要配套导轨和密封件的规格对照。',
+        subject: 'Hardware options for your insulated sectional doors',
+        opening: 'Your product pages highlight insulated sectional garage doors, and your dealer page describes support for local installers.',
+        proposal: 'Would it be useful to compare track kits and perimeter seals for the door sizes you stock? I can share a compatibility sheet and sample options.'
+      },
+      {
+        id: 'prairie', region: 'north-america', name: 'Prairie Bay Door Service',
+        type: '商用车库门安装与维修服务商 · 美国', domain: 'prairie-bay-doors.example', matched: 1,
+        evidence: '示例官网列出商用门维修和滚轮、铰链等零件更换服务。',
+        angle: '从维修团队常用的替换件入手，询问最常处理的门型和零件规格。',
+        subject: 'Replacement hardware for commercial door service',
+        opening: 'Your service page lists commercial door repairs and roller and hinge replacements.',
+        proposal: 'If you are reviewing replacement-part suppliers, which door sizes or hardware series do you service most often? I can share a short spec comparison for those parts.'
+      },
+      {
+        id: 'ridgegate', region: 'europe', name: 'Ridgegate Door Systems',
+        type: '车库门系统供应商 · 英国', domain: 'ridgegate-doors.example', matched: 1,
+        evidence: '示例官网面向翻新工程提供电动卷帘车库门，并列出多种洞口安装方式。',
+        angle: '从翻新项目的安装尺寸切入，提供导轨与底部密封件的配套选项。',
+        subject: 'Component options for roller-door retrofit projects',
+        opening: 'Your website features motorised roller garage doors for retrofit projects and describes several fitting configurations.',
+        proposal: 'Would you like a short comparison of guide rails and bottom seals for your most common opening sizes? I can include drawings for your installation team.'
+      }
+    ];
+
+    const element = id => document.getElementById(id);
+    const region = element('region');
+    const company = element('company');
+
+    function showCompany() {
+      const item = companies.find(entry => entry.id === company.value);
+      const details = {
+        'company-name': item.name,
+        'company-type': item.type,
+        website: item.domain,
+        evidence: item.evidence,
+        angle: item.angle,
+        recipient: 'sales@' + item.domain,
+        subject: item.subject
+      };
+      for (const [id, value] of Object.entries(details)) element(id).textContent = value;
+      element('message').textContent = [
+        'Hello ' + item.name + ' team,', item.opening, item.proposal, 'Best regards,\nDemo Sales Team'
+      ].join('\n\n');
+    }
+
+    function showRegion() {
+      const results = companies.filter(item => item.region === region.value);
+      const matched = results.reduce((total, item) => total + item.matched, 0);
+      element('match-summary').textContent = '示例线索 ' + matched + ' 条，去重后 ' + results.length + ' 家。';
+      company.replaceChildren(...results.map(item => new Option(item.name, item.id)));
+      showCompany();
+    }
+
+    region.addEventListener('change', showRegion);
+    company.addEventListener('change', showCompany);
+    showRegion();
+  </script>
+</body>
+</html>

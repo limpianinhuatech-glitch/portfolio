@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="触见科学面向社区公共空间设计可折叠、无需外接电源的互动科普展台。查看参赛幻灯片与 2026 设计马拉松银奖证书。">
+  <title>触见科学 · 2026 设计马拉松银奖</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.75 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #242b22;
+      background: #f8f8f3;
+      --muted: #505a4b;
+      --line: #d8ded1;
+      --accent: #395134;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(92%, 1100px); margin: auto; padding: 32px 0 64px; }
+    h1, h2, p, figure { margin: 0; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-weight: 500; }
+    h1 { font-size: clamp(2.75rem, 8vw, 4.8rem); line-height: 1.15; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+    p { color: var(--muted); }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    header { margin: 36px 0 30px; }
+    .award { margin-bottom: 8px; color: var(--accent); font-weight: 600; }
+    .subtitle { margin-top: 8px; font-size: clamp(1.05rem, 3vw, 1.35rem); }
+    .intro { margin-top: 14px; max-width: 50em; }
+    .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
+    section { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 32px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; }
+    .slide { display: block; border: 1px solid var(--line); border-radius: 8px; }
+    .slide img, .certificate img { display: block; width: 100%; height: auto; border-radius: inherit; }
+    .slide-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .slide-controls[hidden] { display: none; }
+    button, select {
+      border: 1px solid #aab4a4; border-radius: 5px; padding: 6px 10px; min-height: 40px;
+      background: #fff; color: var(--accent); font: inherit;
+    }
+    button { cursor: pointer; white-space: nowrap; }
+    button:disabled { opacity: .48; cursor: default; }
+    select { min-width: 0; max-width: 100%; }
+    .certificate { width: min(100%, 480px); }
+    .certificate a { display: block; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+    @media (max-width: 460px) {
+      .slide-controls select { flex: 1; }
+      button, select { padding-inline: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../index.html#awards">← 返回作品集</a>
+    <header>
+      <p class="award">2026 DDM 设计马拉松银奖</p>
+      <h1>触见科学</h1>
+      <p class="subtitle">社区多感官交互科普移动展台设计</p>
+      <p class="intro">围绕「昆虫超能力」，我们设计了两组可折叠、可轮换布展的社区科普展柜。孩子可以翻开磁吸鞘翅、比较三档拉力、用手温触发变色，也可以摩擦模型翅片模拟蟋蟀鸣叫。展台无需外接电源，适合在社区架空层和邻里中心做短期巡展。</p>
+      <nav class="jump" aria-label="项目内容">
+        <a href="#presentation">查看演示</a>
+        <a href="#certificate">查看银奖证书</a>
+      </nav>
+    </header>
+
+    <section id="presentation" aria-labelledby="presentation-title">
+      <div class="section-head">
+        <h2 id="presentation-title">参赛演示</h2>
+        <a href="touch-science.pptx" download>下载完整 PPTX（约 83 MB）</a>
+      </div>
+      <figure>
+        <a class="slide" id="slide-link" href="slides/11.webp" target="_blank" rel="noopener" aria-label="在新标签页放大当前幻灯片">
+          <img id="slide-image" src="slides/11.webp" width="1600" height="900" alt="项目总览">
+        </a>
+        <div class="slide-controls" id="slide-controls" hidden>
+          <button type="button" id="previous-slide">上一页</button>
+          <select id="slide-picker" aria-label="选择幻灯片">
+            <option value="11">1 / 8 · 项目总览</option>
+            <option value="12">2 / 8 · 两组昆虫展柜</option>
+            <option value="13">3 / 8 · 三面展陈动线</option>
+            <option value="16">4 / 8 · 磁吸鞘翅</option>
+            <option value="18">5 / 8 · 温感变色</option>
+            <option value="20">6 / 8 · 三档拉力挑战</option>
+            <option value="21">7 / 8 · 仿生发声</option>
+            <option value="22">8 / 8 · 折叠结构与尺度</option>
+          </select>
+          <button type="button" id="next-slide">下一页</button>
+        </div>
+        <figcaption>8 页精选幻灯片。点击画面可查看大图。</figcaption>
+      </figure>
+    </section>
+
+    <section id="certificate" aria-labelledby="certificate-title">
+      <div class="section-head">
+        <h2 id="certificate-title">银奖证书</h2>
+        <a href="ddm-silver-certificate.jpg" target="_blank" rel="noopener">查看证书原图</a>
+      </div>
+      <figure class="certificate">
+        <a href="ddm-silver-certificate.jpg" target="_blank" rel="noopener">
+          <img src="ddm-silver-certificate.jpg" width="1279" height="1620" loading="lazy"
+               alt="2026 Design Day Marathon · Ars Electronica Campus AI Hackathon 银奖证书">
+        </a>
+      </figure>
+    </section>
+  </main>
+  <script>
+    const picker = document.getElementById("slide-picker");
+    const image = document.getElementById("slide-image");
+    const link = document.getElementById("slide-link");
+    const previous = document.getElementById("previous-slide");
+    const next = document.getElementById("next-slide");
+
+    function showSlide() {
+      const slide = picker.options[picker.selectedIndex];
+      const source = "slides/" + slide.value + ".webp";
+      image.src = source;
+      image.alt = slide.textContent.split(" · ")[1];
+      link.href = source;
+      previous.disabled = picker.selectedIndex === 0;
+      next.disabled = picker.selectedIndex === picker.options.length - 1;
+    }
+
+    picker.addEventListener("change", showSlide);
+    previous.addEventListener("click", () => {
+      picker.selectedIndex -= 1;
+      showSlide();
+    });
+    next.addEventListener("click", () => {
+      picker.selectedIndex += 1;
+      showSlide();
+    });
+    showSlide();
+    document.getElementById("slide-controls").hidden = false;
+  </script>
+</body>
+</html>

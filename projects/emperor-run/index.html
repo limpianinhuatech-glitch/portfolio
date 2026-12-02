@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《皇帝快跑》是一款以宋代山水长卷为灵感的 PICO VR 游戏。查看实机演示与项目说明书。">
+  <title>《皇帝快跑》 · 沉浸式 VR 游戏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      background: #fafafa;
+      color: #1a1a1a;
+      font: 400 16px/1.8 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(90%, 1000px); margin: auto; padding: 40px 0 72px; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover { color: #505050; }
+    a:focus-visible, video:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    header { margin: clamp(32px, 6vw, 64px) 0 36px; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+    h1 { margin: 0 0 16px; font-size: clamp(2rem, 6vw, 3.75rem); font-weight: 300; line-height: 1.2; }
+    h2 { margin: 0 0 12px; font-size: 1.5rem; font-weight: 500; }
+    p { max-width: 60ch; margin: 0; color: #444; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #171717; object-fit: contain; }
+    .files { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 16px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../index.html#projects">← 返回作品集</a>
+    <header>
+      <h1>《皇帝快跑》</h1>
+      <p>以《雪江归棹图》和《千里江山图》为灵感的三幕 VR 游戏。玩家跟随灵鸟穿过山水长卷，在有限的现实空间里折返行走，收集碎片并拼合山河玉玺。</p>
+    </header>
+    <section aria-labelledby="demo-heading">
+      <h2 id="demo-heading">实机演示</h2>
+      <video controls playsinline preload="none" aria-labelledby="demo-heading"
+             poster="../../assets/emperor-run/emperor-run-cover.png">
+        <source src="../../assets/emperor-run/emperor-run-demo.mp4" type="video/mp4">
+      </video>
+      <div class="files">
+        <a href="../../assets/emperor-run/emperor-run-project-brief.pdf" target="_blank" rel="noopener">查看项目说明书（PDF）</a>
+        <a href="../../assets/emperor-run/emperor-run-demo.mp4">直接打开视频（MP4）</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
