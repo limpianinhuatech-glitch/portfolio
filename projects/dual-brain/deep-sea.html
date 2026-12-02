@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>深海寻宝 · 双摇杆训练</title>
+<link rel="stylesheet" href="dual-controls.css">
 <style>
 
 :root{color-scheme:dark;--bg:#051018;--panel:#0c2233;--line:#275568;--text:#e7f6fa;--dim:#a7c8d5;--teal:#2bd9c5;--gold:#ffd45b}
@@ -78,6 +79,25 @@ h1 span{color:var(--teal)}
  .modal{padding:20px 13px}
  .padpanel{width:calc(100vw - 32px);max-width:520px}
 }
+.dtop{position:relative;z-index:11;flex-wrap:wrap}
+.dtools{margin-inline-start:auto}
+.padpanel{top:var(--game-header-bottom,65px)}
+.modal-shell{top:var(--game-header-bottom,62px)}
+.key-label{display:none}
+body[data-input-source="keyboard"] .key-label{display:inline}
+body[data-input-source="keyboard"] .stick-label{display:none}
+body[data-input-source="touch"] .rkey{display:none}
+@media(max-width:600px){
+ .wrap{padding:8px 12px}
+ .dtop{gap:6px;margin-bottom:8px}
+ .stage{gap:5px}
+ .tstrip,.chip{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ body.touch-active .stage{max-width:calc(100% - 190px)}
+ body.touch-active .viewport{width:min(100%,calc((100dvh - 120px) * 5 / 3));margin:auto}
+ body.touch-active .chips{display:none}
+}
 </style>
 </head>
 <body>
@@ -85,7 +105,13 @@ h1 span{color:var(--teal)}
   <header class="dtop">
     <h1>深海<span>寻宝</span></h1>
     <div class="dtools">
-      <button class="tool" id="padChip" aria-expanded="false">手柄</button>
+      <select id="control-mode" class="control-select" aria-label="操作模式">
+      <option value="auto">自动识别</option>
+      <option value="touch">手机版</option>
+      <option value="keyboard">电脑版</option>
+      <option value="gamepad">手柄版</option>
+    </select>
+      <button class="tool" id="padChip" aria-expanded="false">手柄设置</button>
       <button class="tool" id="soundButton">声音开</button>
       <button class="tool" id="pauseChip" disabled>暂停</button>
       <button class="tool" id="restartChip" disabled>重开</button>
@@ -112,11 +138,11 @@ h1 span{color:var(--teal)}
       <div id="toast" role="status" hidden></div>
     </div>
     <div class="tstrip"><b id="targetName"></b><span id="targetRule"></span></div>
-    <div class="chips" aria-label="手柄操作">
-      <span class="chip"><b>左摇杆</b>航行</span>
-      <span class="chip"><b>右摇杆</b>扫描</span>
-      <span class="chip"><b class="goldb">LA</b>鲨鱼</span>
-      <span class="chip"><b class="goldb">RB</b>炸弹</span>
+    <div class="chips" aria-label="操作说明">
+      <span class="chip"><b class="stick-label">左摇杆</b><b class="key-label">方向键</b>航行</span>
+      <span class="chip"><b class="stick-label">右摇杆</b><b class="key-label">WASD</b>扫描</span>
+      <span class="chip"><b class="goldb">LA</b><span class="key-label">（Q）</span>鲨鱼</span>
+      <span class="chip"><b class="goldb">RB</b><span class="key-label">（/）</span>炸弹</span>
       <span class="chip"><b class="goldb">双击 RB</b>水雷</span>
       <span class="chip"><b class="goldb">双击 LA</b>金币 +1</span>
       <span class="chip"><b class="goldb">LA + RB</b>鱼群 / 开箱</span>
@@ -126,6 +152,7 @@ h1 span{color:var(--teal)}
 <div id="modalShell" class="modal-shell" hidden>
   <div id="modal" class="modal" role="dialog" aria-labelledby="modalTitle"></div>
 </div>
+<script src="dual-controls.js"></script>
 <script>
 "use strict";
 
@@ -1136,7 +1163,7 @@ function showModes(){
     <div class="actions mode-actions">${MODE_IDS.map(id=>`<button data-mode="${id}"><strong>${MODES[id].name}</strong><small>${MODES[id].reefDamage?"碰礁扣一格":"碰礁不扣安全值"}</small><small>${MODES[id].count.join("–")} 个限时目标</small></button>`).join("")}</div>
     <p>观察地图 ${OBSERVE_SECONDS} 秒。炸弹、水雷超时即失败，鲨鱼、鱼群超时扣一格安全值。</p>
     <p>照到金币后，3 秒内双击 LA 增加一格安全值。</p>
-    <p class="rkey">左摇杆选模式 · RB 出发</p>
+    <p class="rkey"><span class="stick-label">左摇杆选模式 · RB 出发</span><span class="key-label">← / → 选模式 · / 出发</span></p>
     <div class="actions"><button id="startRun" class="primary">开始观察</button></div>`);
   renderModes();
   document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=()=>selectMode(button.dataset.mode));
@@ -1214,7 +1241,21 @@ try{
 }catch{}
 let padKey=null, padReady=false, calibration=null;
 let menuReady=false, menuBefore=IDLE_CONTROLS, menuDirection=0;
-const keys=new Set();
+const input=createDualControls({
+  leftButton:"LA",rightButton:"RB",leftStick:"航行",rightStick:"扫描",
+  onReset(){
+    padReady=false;
+    calibration=null;
+    menuReady=false;
+    menuBefore=IDLE_CONTROLS;
+    menuDirection=0;
+    game?.resetControls();
+  }
+});
+const gameHeader=document.querySelector(".dtop");
+new ResizeObserver(()=>{
+  document.body.style.setProperty("--game-header-bottom",gameHeader.getBoundingClientRect().bottom+window.scrollY+6+"px");
+}).observe(gameHeader);
 
 function changeScreen(next){
   screen=next;
@@ -1228,7 +1269,7 @@ function vector(x,y){
   return length>1?{x:x/length,y:y/length}:{x,y};
 }
 function getPad(){
-  try{return Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected)||null}
+  try{return Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected&&p.axes.length>=4&&p.buttons.length>=2)||null}
   catch{return null}
 }
 function padMapping(pad){
@@ -1301,26 +1342,24 @@ function calibrate(pad){
   padReady=false;
   menuReady=false;
 }
-const PLAY_KEYS=new Set(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD","KeyQ","Slash","NumpadDivide"]);
 function updateInputs(gp){
   const key=gp?gp.index+":"+gp.id:null;
   if(key!==padKey){
-    if(padKey!==null)pauseGame();
+    if(padKey!==null&&input.source==="gamepad")pauseGame();
     padKey=key;
     padReady=false;
     calibration=null;
-    game?.resetControls();
+    if(input.source==="gamepad")game?.resetControls();
   }
+  const virtual=input.read(!!gp,screen==="play");
   calibrate(gp);
+  if(input.source!=="gamepad"){
+    const [[lx,ly],[rx,ry]]=virtual.axes;
+    return {move:vector(lx,ly),light:vector(rx,ry),left:virtual.buttons[0],right:virtual.buttons[1]};
+  }
   const pad=gp&&!calibration?padControls(gp):IDLE_CONTROLS;
   if(!pad.left&&!pad.right&&!Math.hypot(pad.move.x,pad.move.y))padReady=true;
-  const active=padReady?pad:IDLE_CONTROLS;
-  const axis=(negative,positive)=>Number(keys.has(positive))-Number(keys.has(negative));
-  return {
-    move:vector(active.move.x+axis("ArrowLeft","ArrowRight"),active.move.y+axis("ArrowUp","ArrowDown")),
-    light:vector(active.light.x+axis("KeyA","KeyD"),active.light.y+axis("KeyW","KeyS")),
-    left:active.left||keys.has("KeyQ"),right:active.right||keys.has("Slash")||keys.has("NumpadDivide")
-  };
+  return padReady?pad:IDLE_CONTROLS;
 }
 
 function frame(now){
@@ -1365,26 +1404,23 @@ $("#padChip").onclick=()=>{
 $("#calibrate").onclick=()=>{
   if(!getPad())return;
   pauseGame();
+  const selector=$("#control-mode");
+  if(input.source!=="gamepad"){
+    selector.value="gamepad";
+    selector.dispatchEvent(new Event("change"));
+  }
   calibration={first:null,ready:false};
   padReady=false;
   showPadPanel(getPad());
 };
 
 window.addEventListener("keydown",event=>{
-  if(event.target instanceof HTMLButtonElement&&event.code==="Enter")return;
-  if(event.code==="Escape"&&!event.repeat){
-    if(screen==="play")pauseGame();
-    else if(screen==="paused")resumeGame();
-    return;
-  }
-  if(!PLAY_KEYS.has(event.code))return;
-  event.preventDefault();
-  keys.add(event.code);
-  if(!event.repeat)sound.unlock();
+  if(event.defaultPrevented||event.code!=="Escape"||event.repeat||event.target.closest?.("select"))return;
+  if(screen==="play")pauseGame();
+  else if(screen==="paused")resumeGame();
 });
-window.addEventListener("keyup",event=>keys.delete(event.code));
-window.addEventListener("blur",()=>{keys.clear();pauseGame()});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){keys.clear();pauseGame()}});
+window.addEventListener("blur",pauseGame);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseGame()});
 window.addEventListener("resize",resize);
 document.addEventListener("click",()=>sound.unlock(),{once:true});
 try{store.prefs.muted=localStorage.getItem("deepSeaPad.muted")==="true"}catch{}

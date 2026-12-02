@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>双线制造局 · 手柄版</title>
+<title>双线制造局 · 双摇杆训练</title>
+<link rel="stylesheet" href="dual-controls.css">
 <style>
 :root{
   color-scheme:dark;
@@ -62,12 +63,30 @@ kbd{font-family:inherit;font-size:.85em;line-height:1.1;font-weight:800;display:
 .score-details dd{margin:.2rem 0 0;font-weight:750}
 @media(max-width:550px){.mode-card{min-height:92px;gap:.45rem}.mode-grid{gap:.7rem}.group{grid-template-columns:1fr}.game-controls{font-size:.76rem}}
 @media(max-height:480px) and (min-width:560px){header{padding:.3rem 0}.game-status{min-height:1.3rem}}
+header{flex-wrap:wrap}
+header .tools{flex-wrap:wrap;gap:.3rem .65rem}
+.game-bar button{min-height:36px;padding:.2rem .6rem;font-size:.85rem}
+.computer-key{display:none}
+body[data-input-source="keyboard"] .computer-key{display:inline}
+body[data-input-source="keyboard"] .physical-key,body[data-input-source="touch"] .key-row{display:none}
+@media(max-width:550px){header{gap:.4rem;padding:.5rem 0}header .tools{font-size:.76rem}}
+@media(orientation:landscape) and (max-height:520px){
+ body.touch-active #board,body.touch-active .game-bar,body.touch-active .game-controls,body.touch-active .game-status{
+   width:min(calc(100% - 182px),1100px,calc(max(112px,100dvh - 142px) * 1100 / 620))
+ }
+ body.touch-active .game-controls{display:none}
+}
 </style>
 </head>
 <body>
 <header id="header">
   <div class="brand">双线<span>制造局</span></div>
-  <div class="tools"><span id="audio-status" role="status"></span><span id="pad-status" role="status">未连接手柄</span></div>
+  <div class="tools"><select id="control-mode" class="control-select" aria-label="操作模式">
+      <option value="auto">自动识别</option>
+      <option value="touch">手机版</option>
+      <option value="keyboard">电脑版</option>
+      <option value="gamepad">手柄版</option>
+    </select><span id="audio-status" role="status"></span><span id="pad-status" role="status"></span></div>
 </header>
 <main id="app"></main>
 <div id="overlay"></div>
@@ -130,6 +149,7 @@ kbd{font-family:inherit;font-size:.85em;line-height:1.1;font-weight:800;display:
   ]
 }
 </script>
+<script src="dual-controls.js"></script>
 <script>
 "use strict";
 
@@ -462,11 +482,11 @@ function startGame(puzzle){
   };
   switchPage("game",'<section class="game">'+
     '<div class="game-bar"><span>'+MODES[puzzle.options.mode].title+' · '+THEMES[puzzle.theme].name+
-    '</span><span id="progress"></span><span id="elapsed"></span><span id="turn"></span><span id="timer"></span></div>'+
+    '</span><span id="progress"></span><span id="elapsed"></span><span id="turn"></span><span id="timer"></span><button type="button" data-action="pause-menu">暂停</button></div>'+
     '<canvas id="board" width="1100" height="620" aria-label="左传送带、中间填格面板、右传送带"></canvas>'+
-    '<div class="game-controls"><span class="left-key"><kbd data-guide="0move">左摇杆</kbd> <kbd data-guide="0press">LA</kbd> 左手取放</span>'+
-    '<span><kbd>长按 LA</kbd> 暂停</span>'+
-    '<span class="right-key"><kbd data-guide="1move">右摇杆</kbd> <kbd data-guide="1press">LB</kbd> 右手取放</span></div>'+
+    '<div class="game-controls"><span class="left-key"><kbd data-guide="0move"><span class="physical-key">左摇杆</span><span class="computer-key">方向键</span></kbd> <kbd data-guide="0press"><span class="computer-key">Q（LA）</span><span class="physical-key">LA</span></kbd> 左手取放</span>'+
+    '<span class="physical-key"><kbd>长按 LA</kbd> 暂停</span><span class="computer-key"><kbd>Esc</kbd> 暂停</span>'+
+    '<span class="right-key"><kbd data-guide="1move"><span class="physical-key">右摇杆</span><span class="computer-key">WASD</span></kbd> <kbd data-guide="1press"><span class="computer-key">/（LB）</span><span class="physical-key">LB</span></kbd> 右手取放</span></div>'+
     '<div class="game-status" id="game-status" aria-live="polite"></div>'+
     '<div class="spoken-name" id="spoken-name"></div></section>',null);
   canvas=document.querySelector("#board");
@@ -842,8 +862,8 @@ function switchPage(next,markup,focus){
 }
 
 function menuKeys(back="返回"){
-  return '<div class="key-row"><span><kbd>左摇杆</kbd> 选择</span><span><kbd>LA</kbd> 确认</span>'+
-    (back ? "<span><kbd>LB</kbd> "+back+"</span>" : "")+'</div>';
+  return '<div class="key-row"><span><kbd><span class="physical-key">左摇杆</span><span class="computer-key">方向键</span></kbd> 选择</span><span><kbd><span class="physical-key">LA</span><span class="computer-key">Q</span></kbd> 确认</span>'+
+    (back ? "<span><kbd><span class=\"physical-key\">LB</span><span class=\"computer-key\">/</span></kbd> "+back+"</span>" : "")+'</div>';
 }
 
 function menuButton(action,text,extra=""){
@@ -1048,8 +1068,23 @@ function stick(x,y){
 let padId="", lastButtons=[], lastDirection="", directionAt=0, leftPress=null;
 let firstPairedButton=null;
 const idleAxes=[[0,0],[0,0]];
+const input=createDualControls({
+  leftButton:"LA",rightButton:"LB",leftStick:"左手",rightStick:"右手",
+  onReset(){
+    padId="";
+    lastButtons=[];
+    leftPress=null;
+    lastDirection="";
+    directionAt=0;
+  }
+});
 
 function showPairing(){
+  const selector=document.querySelector("#control-mode");
+  if(input.source!=="gamepad"){
+    selector.value="gamepad";
+    selector.dispatchEvent(new Event("change"));
+  }
   firstPairedButton=null;
   switchPage("pair",'<section class="content"><h1>手柄按键配对</h1>'+
     '<p id="pair-step" aria-live="polite">按一下手柄上的 LA。</p>'+
@@ -1076,23 +1111,27 @@ function pairButton(pad,pressed,direction){
   }
 }
 
-function pollPad(now){
-  const list=navigator.getGamepads?.() || [];
-  const connected=Array.from(list).filter(item=>item?.connected);
-  const pad=connected.find(item=>item.axes.length>=4 && item.buttons.length>=2);
-  const status=pad ? "手柄已连接" : connected.length ? "请连接双摇杆手柄" : "未连接手柄";
+function getDualPad(){
+  try{
+    return Array.from(navigator.getGamepads?.()||[]).find(
+      pad=>pad?.connected && pad.axes.length>=4 && pad.buttons.length>=2
+    )||null;
+  }catch{return null}
+}
+
+function readControls(now){
+  const pad=getDualPad();
+  if(!pad && padId.startsWith("gamepad:") && isPlaying())showDialog("pause");
+  const virtual=input.read(!!pad,isPlaying());
+  const status=input.source==="gamepad" ? (pad ? "手柄已连接" : "请连接双摇杆手柄") :
+    input.source==="touch" ? "触屏操作" : "键盘操作";
   if(padStatus.textContent!==status)padStatus.textContent=status;
-  if(!pad){
-    if(padId && isPlaying())showDialog("pause");
-    padId="";
-    leftPress=null;
-    lastDirection="";
-    return idleAxes;
-  }
-  const id=pad.index+":"+pad.id;
-  const buttons=Array.from(pad.buttons,button=>button.pressed || button.value>.5);
-  const left=stick(pad.axes[0]||0,pad.axes[1]||0);
-  const right=stick(pad.axes[2]||0,pad.axes[3]||0);
+
+  const physical=input.source==="gamepad";
+  const id=physical ? (pad ? "gamepad:"+pad.index+":"+pad.id : "gamepad") : input.source;
+  const buttons=physical ? Array.from(pad?.buttons||[],button=>button.pressed || button.value>.5) : virtual.buttons;
+  const axes=physical ? [[pad?.axes[0]||0,pad?.axes[1]||0],[pad?.axes[2]||0,pad?.axes[3]||0]] : virtual.axes;
+  const [left,right]=axes.map(([axisX,axisY])=>stick(axisX,axisY));
   const [x,y]=left;
   const direction=Math.abs(x)>.55 && Math.abs(x)>Math.abs(y) ? (x>0 ? "right" : "left") :
     Math.abs(y)>.55 ? (y>0 ? "down" : "up") : "";
@@ -1108,14 +1147,14 @@ function pollPad(now){
     return idleAxes;
   }
   if(page==="pair"){
-    pairButton(pad,pressed,direction);
+    if(physical && pad)pairButton(pad,pressed,direction);
     lastDirection=direction;
     return idleAxes;
   }
-  const profile=buttonProfiles[pad.id];
+  const profile=physical && pad ? buttonProfiles[pad.id] : null;
   const [la,lb]=Array.isArray(profile) && profile.length===2 &&
     profile[0]!==profile[1] && profile.every(index=>Number.isInteger(index) && index>=0 && index<buttons.length) ?
-    profile : pad.mapping==="standard" && buttons.length>=6 ? [4,5] : [0,1];
+    profile : physical && pad?.mapping==="standard" && buttons.length>=6 ? [4,5] : [0,1];
   if(isPlaying()){
     lastDirection=direction;
     directionAt=direction ? Infinity : 0;
@@ -1152,12 +1191,19 @@ function frame(now){
   const before=game;
   const wasPlaying=isPlaying();
   if(wasPlaying)updatePairTimer(realTime);
-  const axes=pollPad(now);
+  const axes=readControls(now);
   if(wasPlaying && isPlaying() && before===game)tickGame(Math.min(realTime,.05),axes,realTime);
   if(page==="game")drawBoard();
   requestAnimationFrame(frame);
 }
 
+window.addEventListener("keydown",event=>{
+  if(event.defaultPrevented||event.code!=="Escape"||event.repeat||event.target.closest?.("select"))return;
+  if(isPlaying())showDialog("pause");
+  else if(page==="pair")showHome();
+  else goBack();
+});
+window.addEventListener("blur",()=>{if(isPlaying())showDialog("pause")});
 document.addEventListener("visibilitychange",()=>{
   lastFrame=performance.now();
   if(document.hidden && isPlaying())showDialog("pause");
