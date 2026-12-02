@@ -12,18 +12,18 @@
 :root{--bg:#fafafa;--ink:#1a1a1a;--mute:#767676;--line:#dcdcdc;--hero:#000;
 --serif:"Noto Serif SC","Songti SC","SimSun",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:61px}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--sans)}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;padding:22px 5vw;color:#fff;mix-blend-mode:difference;font-size:14px}
-nav div{display:flex;gap:28px}
-nav a:hover{opacity:.6}
+nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:center;align-items:center;gap:clamp(16px,5vw,48px);padding:8px 5vw;background:#000;color:#fff;border-bottom:1px solid #262626;font-size:14px}
+nav a{display:grid;place-items:center;min-height:44px;line-height:1.2;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
 #hero{position:relative;height:100svh;min-height:520px;background:var(--hero);color:#fff;overflow:hidden}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero-text{position:absolute;left:5vw;bottom:12vh;pointer-events:none}
+.hero-text{position:absolute;left:5vw;right:5vw;bottom:12vh;pointer-events:none}
 .hero-text h1{font:300 clamp(48px,9vw,120px)/1.05 var(--serif);letter-spacing:.08em}
-.hero-text p{margin-top:18px;font-size:clamp(14px,1.6vw,18px);color:#bbb;letter-spacing:.12em}
+.hero-tags{display:grid;grid-template-columns:repeat(3,max-content);gap:6px clamp(12px,2.5vw,28px);margin-top:18px;list-style:none;font-size:clamp(14px,1.6vw,18px);color:#bbb;letter-spacing:.06em}
 .hint{position:absolute;right:5vw;bottom:12vh;font-size:13px;color:#888}
 section{padding:120px 5vw;max-width:1200px;margin:0 auto}
 h2{font:300 clamp(30px,4vw,44px)/1.3 var(--serif);margin-bottom:56px}
@@ -51,22 +51,32 @@ footer a{border-bottom:1px solid #fff;font-size:20px}
 footer small{display:block;margin-top:80px;color:#777}
 @media(max-width:760px){
 .row{grid-template-columns:1fr}.links{text-align:left;flex-direction:row;gap:20px}.links a{align-self:auto}
-.two{grid-template-columns:1fr;gap:48px}nav div{gap:16px}.hint{display:none}section{padding:80px 5vw}}
+.two{grid-template-columns:1fr;gap:48px}.hint{display:none}section{padding:80px 5vw}}
+@media(max-width:540px){.hero-tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row{transition:none}}
 </style>
 </head>
 <body>
 
 <nav aria-label="主导航">
-  <a href="#hero">刘逸欣</a>
-  <div><a href="#projects">项目</a><a href="#awards">荣誉</a><a href="#about">简历</a><a href="#contact">联系</a></div>
+  <a href="#projects">项目</a>
+  <a href="#awards">荣誉</a>
+  <a href="#about">简历</a>
+  <a href="#contact">联系</a>
 </nav>
 
 <header id="hero">
   <canvas id="cv" aria-hidden="true"></canvas>
   <div class="hero-text">
     <h1>刘逸欣</h1>
-    <p>智能交互设计 · AIGC 辅助开发 · UI 设计</p>
+    <ul class="hero-tags" aria-label="专业方向">
+      <li>智能交互设计</li>
+      <li>AIGC 辅助开发</li>
+      <li>UI 设计</li>
+      <li>AI 工作流自动化</li>
+      <li>智能决策支持</li>
+      <li>企业 AI 应用原型</li>
+    </ul>
   </div>
   <div class="hint">移动鼠标，让粒子聚拢</div>
 </header>
@@ -139,10 +149,10 @@ const projects = [
    links:[{t:"打开游戏试玩",href:"projects/early-class-rush/index.html"}]}
 ];
 const awards = [
-  {date:"2026", title:"触见科学 · 2026 DDM 设计马拉松银奖", desc:"为社区架空层和邻里中心设计的移动科普展台。两组可折叠的展柜以「昆虫超能力」为主题，让孩子亲手翻开甲虫鞘翅、比较拉力、用手温观察变色，并模拟蟋蟀振鸣，把昆虫结构、力学和发声原理变成可操作的体验。", tags:["社区科普","多感官交互","展陈设计"], links:[{t:"查看作品演示",href:"projects/touch-science/index.html#presentation"},{t:"查看银奖证书",href:"projects/touch-science/index.html#certificate"}]},
-  {date:"2026.06", title:"《匠之心》 · 传统木构动画短片", desc:"少年跟随「营造灵」从地基走到屋檐。短片用水墨风格和构件特写，讲述木桩、柱础与斗拱如何撑起一座传统木构建筑。获 2026 年中国大学生计算机设计大赛浙江省级赛三等奖。", tags:["动画短片","传统建筑","浙江省级赛三等奖"], links:[{t:"观看作品短片",href:"projects/craftsmans-heart/index.html#film"},{t:"查看获奖证书",href:"projects/craftsmans-heart/index.html#certificate"}]},
   {date:"2026.11.11", title:"护源小队 · 钱江源专属 IP 形象设计", desc:"担任队长，带领团队把钱江源的山林、溪水、开化龙顶茶和黑麂设计成四位生态守护者，并将角色延展到茶叶包装、潮玩文创和自然研学方案。作品获浙江省第十六届会展策划创意大赛本科生组三等奖。", tags:["团队负责人","IP 形象设计","生态文创"], links:[{t:"观看作品演示",href:"projects/qianjiangyuan-guardians/index.html#demo"},{t:"查看评定结果",href:"projects/qianjiangyuan-guardians/index.html#award-result"}]},
-  {date:"2026.07–08", title:"上岛计划 · 鹿西岛文旅导视设计", desc:"随浙大宁波理工学院设计学院青年山海团赴温州鹿西岛开展暑期社会实践。围绕登岛后的识路需求，我完成了文旅手册与四级导视设计，让游客从码头总览一路找到景点、步道和公共设施。团队获校级二等奖，入选「十佳团队」。", tags:["暑期社会实践","导视系统","文旅手册"], links:[{t:"查看项目与作品",href:"projects/luxi-island/index.html"},{t:"查看校级荣誉",href:"projects/luxi-island/index.html#award"}]}
+  {date:"2026.09", title:"触见科学 · 2026 DDM 设计马拉松银奖", desc:"为社区架空层和邻里中心设计的移动科普展台。两组可折叠的展柜以「昆虫超能力」为主题，让孩子亲手翻开甲虫鞘翅、比较拉力、用手温观察变色，并模拟蟋蟀振鸣，把昆虫结构、力学和发声原理变成可操作的体验。", tags:["社区科普","多感官交互","展陈设计"], links:[{t:"查看作品演示",href:"projects/touch-science/index.html#presentation"},{t:"查看银奖证书",href:"projects/touch-science/index.html#certificate"}]},
+  {date:"2026.07–08", title:"上岛计划 · 鹿西岛文旅导视设计", desc:"随浙大宁波理工学院设计学院青年山海团赴温州鹿西岛开展暑期社会实践。围绕登岛后的识路需求，我完成了文旅手册与四级导视设计，让游客从码头总览一路找到景点、步道和公共设施。团队获校级二等奖，入选「十佳团队」。", tags:["暑期社会实践","导视系统","文旅手册"], links:[{t:"查看项目与作品",href:"projects/luxi-island/index.html"},{t:"查看校级荣誉",href:"projects/luxi-island/index.html#award"}]},
+  {date:"2026.06", title:"《匠之心》 · 传统木构动画短片", desc:"少年跟随「营造灵」从地基走到屋檐。短片用水墨风格和构件特写，讲述木桩、柱础与斗拱如何撑起一座传统木构建筑。获 2026 年中国大学生计算机设计大赛浙江省级赛三等奖。", tags:["动画短片","传统建筑","浙江省级赛三等奖"], links:[{t:"观看作品短片",href:"projects/craftsmans-heart/index.html#film"},{t:"查看获奖证书",href:"projects/craftsmans-heart/index.html#certificate"}]}
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const render = (list, id) => document.getElementById(id).innerHTML = list.map(p => `
